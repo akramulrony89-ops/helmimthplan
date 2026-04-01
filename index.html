@@ -1,0 +1,1466 @@
+<!DOCTYPE html>
+
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>হেলমিন্থ চিকিৎসা পরিকল্পনা - বাংলাদেশ</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Noto Sans Bengali', 'SolaimanLipi', Arial, sans-serif; background: #f0f4f8; color: #1a2332; }
+
+/* TOP BAR */
+.topbar {
+background: linear-gradient(135deg, #1a6b3c, #2d9e5c);
+color: white; display: flex; align-items: center;
+padding: 14px 16px; position: sticky; top: 0; z-index: 100;
+box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+}
+.menu-btn { font-size: 24px; cursor: pointer; margin-right: 14px; background: none; border: none; color: white; }
+.topbar h1 { font-size: 16px; font-weight: 700; line-height: 1.3; }
+.topbar h1 span { font-size: 11px; font-weight: 400; opacity: 0.85; display: block; }
+
+/* OVERLAY */
+.overlay { display: none; position: fixed; inset: 0; background: rgba(0,0,0,0.5); z-index: 200; }
+.overlay.open { display: block; }
+
+/* DRAWER */
+.drawer {
+position: fixed; left: -280px; top: 0; height: 100%; width: 280px;
+background: #fff; z-index: 300; transition: left 0.3s ease;
+box-shadow: 4px 0 20px rgba(0,0,0,0.2); display: flex; flex-direction: column;
+}
+.drawer.open { left: 0; }
+.drawer-header {
+background: linear-gradient(135deg, #1a6b3c, #2d9e5c);
+color: white; padding: 20px 16px;
+}
+.drawer-header h2 { font-size: 15px; font-weight: 700; }
+.drawer-header p { font-size: 11px; opacity: 0.85; margin-top: 4px; }
+.drawer-close { position: absolute; top: 16px; right: 16px; background: none; border: none; color: white; font-size: 22px; cursor: pointer; }
+.drawer-menu { flex: 1; overflow-y: auto; padding: 8px 0; }
+.drawer-item {
+display: flex; align-items: center; padding: 14px 20px;
+cursor: pointer; border-bottom: 1px solid #f0f0f0;
+font-size: 14px; font-weight: 600; color: #1a2332;
+transition: background 0.2s;
+}
+.drawer-item:hover, .drawer-item.active { background: #e8f5ee; color: #1a6b3c; }
+.drawer-item .icon { font-size: 20px; margin-right: 12px; min-width: 28px; }
+.drawer-item .badge {
+margin-left: auto; background: #1a6b3c; color: white;
+font-size: 10px; padding: 2px 7px; border-radius: 10px;
+}
+
+/* MAIN CONTENT */
+.main { padding: 16px; max-width: 100%; }
+
+/* SECTION CARD */
+.section-card {
+background: #fff; border-radius: 14px; margin-bottom: 16px;
+box-shadow: 0 2px 10px rgba(0,0,0,0.07); overflow: hidden;
+display: none;
+}
+.section-card.active { display: block; }
+.section-title {
+background: linear-gradient(135deg, #1a6b3c, #2d9e5c);
+color: white; padding: 14px 16px; font-size: 15px; font-weight: 700;
+display: flex; align-items: center; gap: 10px;
+}
+.section-body { padding: 14px; }
+
+/* HERO CARD (home) */
+.hero-card {
+background: linear-gradient(135deg, #1a6b3c 0%, #2d9e5c 60%, #4dba78 100%);
+border-radius: 14px; padding: 22px 18px; color: white;
+margin-bottom: 16px; position: relative; overflow: hidden;
+}
+.hero-card::after {
+content: ‘🐄’; position: absolute; right: 16px; bottom: 10px;
+font-size: 54px; opacity: 0.2;
+}
+.hero-card h2 { font-size: 18px; font-weight: 800; margin-bottom: 6px; }
+.hero-card p { font-size: 12px; opacity: 0.9; line-height: 1.6; }
+.hero-card .badge-row { display: flex; gap: 8px; margin-top: 12px; flex-wrap: wrap; }
+.hero-badge {
+background: rgba(255,255,255,0.2); border: 1px solid rgba(255,255,255,0.4);
+border-radius: 20px; padding: 4px 12px; font-size: 11px;
+}
+
+/* QUICK BUTTONS */
+.quick-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 16px; }
+.quick-btn {
+background: #fff; border-radius: 12px; padding: 14px 10px;
+text-align: center; cursor: pointer; border: 2px solid transparent;
+box-shadow: 0 2px 8px rgba(0,0,0,0.07); transition: all 0.2s;
+}
+.quick-btn:hover { border-color: #1a6b3c; transform: translateY(-2px); }
+.quick-btn .qicon { font-size: 28px; display: block; margin-bottom: 6px; }
+.quick-btn .qlabel { font-size: 12px; font-weight: 700; color: #1a2332; display: block; }
+.quick-btn .qsub { font-size: 10px; color: #666; display: block; margin-top: 2px; }
+
+/* TABLE STYLES */
+.table-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; }
+table { width: 100%; border-collapse: collapse; font-size: 12px; min-width: 600px; }
+th { background: #1a6b3c; color: white; padding: 9px 8px; text-align: right; font-size: 11px; white-space: nowrap; }
+td { padding: 8px; border-bottom: 1px solid #eee; vertical-align: top; line-height: 1.5; }
+tr:nth-child(even) td { background: #f7faf8; }
+tr:hover td { background: #e8f5ee; }
+td:first-child { font-weight: 700; color: #1a6b3c; white-space: nowrap; }
+
+/* CLICKABLE ROW / BUTTON */
+.row-btn {
+background: none; border: none; width: 100%; text-align: right;
+cursor: pointer; display: block; padding: 0;
+}
+tr.clickable-row { cursor: pointer; }
+tr.clickable-row:hover td { background: #d4ede0 !important; }
+tr.clickable-row td:last-child::after { content: ’ 👆’; font-size: 10px; opacity: 0.5; }
+
+/* PILL BUTTONS */
+.pill-grid { display: flex; flex-wrap: wrap; gap: 8px; padding: 4px 0; }
+.pill-btn {
+background: #e8f5ee; border: 2px solid #1a6b3c; color: #1a6b3c;
+border-radius: 22px; padding: 8px 14px; font-size: 12px; font-weight: 700;
+cursor: pointer; transition: all 0.2s; display: flex; align-items: center; gap: 6px;
+}
+.pill-btn:hover, .pill-btn.active { background: #1a6b3c; color: white; }
+
+/* SEASON CARDS */
+.season-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+.season-card {
+border-radius: 12px; padding: 14px; cursor: pointer;
+transition: transform 0.2s, box-shadow 0.2s;
+border: 2px solid transparent;
+}
+.season-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(0,0,0,0.15); }
+.season-card h3 { font-size: 14px; font-weight: 800; margin-bottom: 4px; }
+.season-card p { font-size: 11px; line-height: 1.5; opacity: 0.9; }
+.season-card .months { font-size: 11px; font-weight: 700; margin-bottom: 6px; opacity: 0.85; }
+.s1 { background: linear-gradient(135deg, #ff8c00, #ffa940); color: white; }
+.s2 { background: linear-gradient(135deg, #1a6bd0, #4a9ff5); color: white; }
+.s3 { background: linear-gradient(135deg, #8B4513, #c06530); color: white; }
+.s4 { background: linear-gradient(135deg, #6a0dad, #9b59b6); color: white; }
+
+/* DRUG CARDS */
+.drug-card {
+background: #f7faf8; border-left: 4px solid #1a6b3c;
+border-radius: 8px; padding: 12px; margin-bottom: 10px;
+cursor: pointer; transition: all 0.2s;
+}
+.drug-card:hover { background: #e8f5ee; transform: translateX(4px); }
+.drug-card h4 { font-size: 13px; font-weight: 800; color: #1a6b3c; margin-bottom: 4px; }
+.drug-card .drug-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.drug-tag { background: white; border: 1px solid #cde; border-radius: 10px; padding: 2px 8px; font-size: 10px; color: #445; }
+.drug-tag.warn { background: #fff3cd; border-color: #ffc107; color: #856404; }
+.drug-tag.safe { background: #d4edda; border-color: #28a745; color: #155724; }
+.drug-tag.danger { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+
+/* LIFE STAGE */
+.stage-btn {
+display: flex; align-items: center; background: #fff; border-radius: 12px;
+padding: 12px 14px; margin-bottom: 10px; cursor: pointer;
+border: 2px solid #e0e0e0; transition: all 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.stage-btn:hover { border-color: #1a6b3c; background: #e8f5ee; }
+.stage-icon { font-size: 28px; margin-right: 12px; }
+.stage-info h4 { font-size: 13px; font-weight: 800; color: #1a2332; margin-bottom: 3px; }
+.stage-info p { font-size: 11px; color: #666; }
+.stage-arrow { margin-left: auto; color: #1a6b3c; font-size: 18px; }
+
+/* RESISTANCE CARDS */
+.resist-btn {
+background: #fff; border-radius: 12px; padding: 14px;
+margin-bottom: 10px; cursor: pointer; border: 2px solid #e0e0e0;
+transition: all 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+}
+.resist-btn:hover { border-color: #e67e22; background: #fef9f0; }
+.resist-btn h4 { font-size: 13px; font-weight: 800; color: #e67e22; margin-bottom: 4px; }
+.resist-btn p { font-size: 11px; color: #666; line-height: 1.5; }
+
+/* SHEEP/GOAT */
+.sg-card {
+background: #fff; border-radius: 12px; padding: 14px;
+margin-bottom: 10px; cursor: pointer; border: 2px solid #e0e0e0;
+transition: all 0.2s; box-shadow: 0 1px 4px rgba(0,0,0,0.06);
+display: flex; align-items: center; gap: 12px;
+}
+.sg-card:hover { border-color: #8B4513; background: #fdf5ec; }
+.sg-card .sg-icon { font-size: 32px; }
+.sg-card h4 { font-size: 13px; font-weight: 800; color: #8B4513; margin-bottom: 3px; }
+.sg-card p { font-size: 11px; color: #666; }
+
+/* WARNING BOX */
+.warn-box {
+background: #fff3cd; border-left: 4px solid #ffc107;
+border-radius: 8px; padding: 12px; margin-top: 12px; font-size: 12px;
+line-height: 1.7; color: #856404;
+}
+.warn-box h4 { font-weight: 800; margin-bottom: 6px; }
+.info-box {
+background: #d1ecf1; border-left: 4px solid #17a2b8;
+border-radius: 8px; padding: 12px; margin-top: 10px; font-size: 12px;
+line-height: 1.7; color: #0c5460;
+}
+
+/* MODAL */
+.modal-overlay {
+display: none; position: fixed; inset: 0;
+background: rgba(0,0,0,0.55); z-index: 500;
+align-items: flex-end; justify-content: center;
+}
+.modal-overlay.open { display: flex; }
+.modal {
+background: white; border-radius: 20px 20px 0 0;
+width: 100%; max-width: 480px; max-height: 88vh;
+overflow-y: auto; padding: 0 0 30px;
+animation: slideUp 0.3s ease;
+}
+@keyframes slideUp { from { transform: translateY(100%); } to { transform: translateY(0); } }
+.modal-handle { width: 40px; height: 4px; background: #ddd; border-radius: 2px; margin: 12px auto 0; }
+.modal-header {
+padding: 16px 18px 14px; border-bottom: 1px solid #eee;
+display: flex; justify-content: space-between; align-items: flex-start;
+}
+.modal-header h3 { font-size: 16px; font-weight: 800; color: #1a6b3c; flex: 1; padding-right: 10px; }
+.modal-close {
+background: #f0f0f0; border: none; border-radius: 50%;
+width: 30px; height: 30px; font-size: 16px; cursor: pointer;
+display: flex; align-items: center; justify-content: center; flex-shrink: 0;
+}
+.modal-body { padding: 16px 18px; font-size: 13px; line-height: 1.8; }
+.modal-body h4 { font-size: 12px; font-weight: 800; color: #1a6b3c; margin: 14px 0 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+.modal-body p { color: #333; margin-bottom: 8px; }
+.modal-body ul { padding-left: 18px; }
+.modal-body ul li { margin-bottom: 5px; color: #444; }
+.info-row { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; border-bottom: 1px solid #f0f0f0; }
+.info-row:last-child { border-bottom: none; }
+.info-label { font-size: 12px; color: #666; }
+.info-val { font-size: 12px; font-weight: 700; color: #1a2332; text-align: right; max-width: 60%; }
+.modal-tag { display: inline-block; padding: 3px 10px; border-radius: 20px; font-size: 11px; font-weight: 700; margin-right: 5px; margin-bottom: 5px; }
+.mt-green { background: #d4edda; color: #155724; }
+.mt-yellow { background: #fff3cd; color: #856404; }
+.mt-red { background: #f8d7da; color: #721c24; }
+.mt-blue { background: #cce5ff; color: #004085; }
+
+.section-subtitle { font-size: 12px; color: #666; padding: 0 0 12px; line-height: 1.5; }
+
+/* BOTTOM NAV */
+.bottom-nav {
+position: fixed; bottom: 0; left: 0; right: 0;
+background: white; border-top: 1px solid #e0e0e0;
+display: flex; z-index: 100; box-shadow: 0 -2px 10px rgba(0,0,0,0.08);
+}
+.nav-item {
+flex: 1; padding: 8px 4px; text-align: center; cursor: pointer;
+border: none; background: none; transition: color 0.2s;
+}
+.nav-item .nav-icon { font-size: 20px; display: block; }
+.nav-item .nav-label { font-size: 9px; color: #999; display: block; margin-top: 2px; }
+.nav-item.active .nav-icon { filter: drop-shadow(0 0 2px #1a6b3c); }
+.nav-item.active .nav-label { color: #1a6b3c; font-weight: 700; }
+
+.content-wrap { padding-bottom: 70px; }
+
+.notice {
+background: #fff; border-radius: 12px; padding: 12px 14px;
+font-size: 11px; color: #666; line-height: 1.7; text-align: center;
+border: 1px dashed #ccc; margin-top: 6px;
+}
+
+/* Scroll to top */
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: #1a6b3c; border-radius: 2px; }
+</style>
+
+</head>
+<body>
+
+<!-- TOP BAR -->
+
+<div class="topbar">
+  <button class="menu-btn" onclick="openDrawer()">☰</button>
+  <h1>হেলমিন্থ চিকিৎসা পরিকল্পনা <span>গরু · ছাগল · ভেড়া — বাংলাদেশ</span></h1>
+</div>
+
+<!-- OVERLAY -->
+
+<div class="overlay" id="overlay" onclick="closeDrawer()"></div>
+
+<!-- DRAWER -->
+
+<div class="drawer" id="drawer">
+  <div class="drawer-header">
+    <h2>🐄 হেলমিন্থ পরিকল্পনা</h2>
+    <p>BLRI ও FAO/WHO নির্দেশিকা অনুসরণে</p>
+    <button class="drawer-close" onclick="closeDrawer()">✕</button>
+  </div>
+  <div class="drawer-menu">
+    <div class="drawer-item active" onclick="showSection('home'); closeDrawer()"><span class="icon">🏠</span> হোম <span class="badge">নতুন</span></div>
+    <div class="drawer-item" onclick="showSection('helminth'); closeDrawer()"><span class="icon">🔬</span> হেলমিন্থের শ্রেণীবিভাগ</div>
+    <div class="drawer-item" onclick="showSection('drugs'); closeDrawer()"><span class="icon">💊</span> ওষুধের তালিকা</div>
+    <div class="drawer-item" onclick="showSection('lifecycle'); closeDrawer()"><span class="icon">🐂</span> জীবন পর্যায়ের পরিকল্পনা</div>
+    <div class="drawer-item" onclick="showSection('season'); closeDrawer()"><span class="icon">📅</span> মৌসুমী ক্যালেন্ডার</div>
+    <div class="drawer-item" onclick="showSection('resistance'); closeDrawer()"><span class="icon">⚠️</span> ড্রাগ রেজিস্ট্যান্স</div>
+    <div class="drawer-item" onclick="showSection('sheepgoat'); closeDrawer()"><span class="icon">🐑</span> ছাগল ও ভেড়ার পরিকল্পনা <span class="badge">নতুন</span></div>
+    <div class="drawer-item" onclick="showSection('warnings'); closeDrawer()"><span class="icon">🚨</span> গুরুত্বপূর্ণ সতর্কতা</div>
+  </div>
+</div>
+
+<!-- MAIN -->
+
+<div class="content-wrap">
+<div class="main">
+
+  <!-- HOME -->
+
+  <div class="section-card active" id="sec-home">
+    <div class="section-body">
+      <div class="hero-card">
+        <h2>গবাদিপশু হেলমিন্থ নিয়ন্ত্রণ</h2>
+        <p>বাংলাদেশে প্রাপ্য ওষুধ ও BLRI/FAO নির্দেশিকা অনুযায়ী সম্পূর্ণ বৈজ্ঞানিক পরিকল্পনা</p>
+        <div class="badge-row">
+          <span class="hero-badge">🐄 গরু</span>
+          <span class="hero-badge">🐑 ভেড়া</span>
+          <span class="hero-badge">🐐 ছাগল</span>
+          <span class="hero-badge">💊 ১৩+ ওষুধ</span>
+        </div>
+      </div>
+      <div class="quick-grid">
+        <div class="quick-btn" onclick="showSection('helminth')">
+          <span class="qicon">🔬</span>
+          <span class="qlabel">হেলমিন্থ</span>
+          <span class="qsub">৩ ধরনের কৃমি</span>
+        </div>
+        <div class="quick-btn" onclick="showSection('drugs')">
+          <span class="qicon">💊</span>
+          <span class="qlabel">ওষুধ তালিকা</span>
+          <span class="qsub">বাংলাদেশে প্রাপ্য</span>
+        </div>
+        <div class="quick-btn" onclick="showSection('lifecycle')">
+          <span class="qicon">🐂</span>
+          <span class="qlabel">জীবন পর্যায়</span>
+          <span class="qsub">বাছুর থেকে ষাঁড়</span>
+        </div>
+        <div class="quick-btn" onclick="showSection('season')">
+          <span class="qicon">🌦️</span>
+          <span class="qlabel">মৌসুম ক্যালেন্ডার</span>
+          <span class="qsub">৪ মৌসুম পরিকল্পনা</span>
+        </div>
+        <div class="quick-btn" onclick="showSection('sheepgoat')">
+          <span class="qicon">🐑</span>
+          <span class="qlabel">ছাগল-ভেড়া</span>
+          <span class="qsub">বিশেষ পরিকল্পনা</span>
+        </div>
+        <div class="quick-btn" onclick="showSection('warnings')">
+          <span class="qicon">⚠️</span>
+          <span class="qlabel">সতর্কতা</span>
+          <span class="qsub">গুরুত্বপূর্ণ নির্দেশনা</span>
+        </div>
+      </div>
+      <div class="notice">📋 যেকোনো চিকিৎসার আগে নিবন্ধিত ভেটেরিনারি চিকিৎসকের পরামর্শ নেওয়া বাধ্যতামূলক</div>
+    </div>
+  </div>
+
+  <!-- HELMINTH CLASSIFICATION -->
+
+  <div class="section-card" id="sec-helminth">
+    <div class="section-title">🔬 হেলমিন্থের শ্রেণীবিভাগ — বাংলাদেশ</div>
+    <div class="section-body">
+      <p class="section-subtitle">নিচে প্রতিটি কৃমির ধরনে ক্লিক করুন বিস্তারিত তথ্য দেখতে</p>
+      <div class="pill-grid" style="margin-bottom:14px">
+        <button class="pill-btn" onclick="openModal('nematode')">🔴 নেমাটোড (গোলকৃমি)</button>
+        <button class="pill-btn" onclick="openModal('trematode')">🟡 ট্রেমাটোড (চ্যাপটাকৃমি)</button>
+        <button class="pill-btn" onclick="openModal('cestode')">🟠 সেস্টোড (ফিতাকৃমি)</button>
+      </div>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ক্রম</th><th>ধরন</th><th>প্রজাতি</th><th>আক্রান্ত অঙ্গ</th><th>মারাত্মকতা</th></tr>
+          </thead>
+          <tbody>
+            <tr class="clickable-row" onclick="openModal('nematode')">
+              <td>১</td><td>নেমাটোড (গোলকৃমি)</td>
+              <td><i>Haemonchus contortus, Trichostrongylus, Cooperia, Toxocara vitulorum, Dictyocaulus viviparus</i></td>
+              <td>পাকস্থলী, ক্ষুদ্রান্ত্র, ফুসফুস</td>
+              <td>🔴 অতি উচ্চ</td>
+            </tr>
+            <tr class="clickable-row" onclick="openModal('trematode')">
+              <td>২</td><td>ট্রেমাটোড (চ্যাপটাকৃমি)</td>
+              <td><i>Fasciola gigantica, Paramphistomum cervi, Schistosoma spindale</i></td>
+              <td>যকৃত, পিত্তনালি, রুমেন</td>
+              <td>🟡 উচ্চ</td>
+            </tr>
+            <tr class="clickable-row" onclick="openModal('cestode')">
+              <td>৩</td><td>সেস্টোড (ফিতাকৃমি)</td>
+              <td><i>Moniezia expansa, Taenia saginata (larva), Echinococcus granulosus</i></td>
+              <td>ক্ষুদ্রান্ত্র, পেশী, যকৃত</td>
+              <td>🟠 মাঝারি</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- DRUGS -->
+
+  <div class="section-card" id="sec-drugs">
+    <div class="section-title">💊 ওষুধের সম্পূর্ণ তালিকা</div>
+    <div class="section-body">
+      <p class="section-subtitle">প্রতিটি ওষুধে ক্লিক করুন মাত্রা, Withdrawal Period ও সতর্কতা দেখতে</p>
+      <div class="drug-card" onclick="openModal('albendazole')">
+        <h4>Albendazole (অ্যালবেন্ডাজল)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Benzimidazole গ্রুপ | Helmex, Almex</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ ব্রড-স্পেকট্রাম</span>
+          <span class="drug-tag warn">⚠ গর্ভে সতর্ক</span>
+          <span class="drug-tag">মুখে খাওয়া</span>
+          <span class="drug-tag">৭.৫ মিগ্রা/কেজি</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('fenbendazole')">
+        <h4>Fenbendazole (ফেনবেন্ডাজল)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Benzimidazole গ্রুপ | Peraclear, Fenzol Vet</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ গর্ভে নিরাপদ</span>
+          <span class="drug-tag safe">✔ দুধে ০ দিন</span>
+          <span class="drug-tag">৫-৭.৫ মিগ্রা/কেজি</span>
+          <span class="drug-tag">৩-৫ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('triclabendazole')">
+        <h4>Triclabendazole (ট্রিক্লাবেন্ডাজল)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Halogenated Benzimidazole | Acinex, Pasinex</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ Fasciola সব পর্যায়</span>
+          <span class="drug-tag">দুধ: ২৮ দিন</span>
+          <span class="drug-tag danger">মাংস: ৫৬ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('triclablevamisole')">
+        <h4>Triclabendazole + Levamisole (কম্বিনেশন)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Combination | Endex, Levex</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ Fasciola + নেমাটোড একযোগে</span>
+          <span class="drug-tag warn">⚠ ১ম ত্রৈমাসিক এড়ান</span>
+          <span class="drug-tag">দুধ: ৩০ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('levamisole')">
+        <h4>Levamisole (লেভামিজল)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Imidazothiazole | Ralnex, Leva Vet</div>
+        <div class="drug-meta">
+          <span class="drug-tag">নেমাটোড + ফুসফুসের কৃমি</span>
+          <span class="drug-tag warn">⚠ দুর্বল পশুতে সাবধান</span>
+          <span class="drug-tag">দুধ: ৩ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('ivermectin')">
+        <h4>Ivermectin (আইভারমেকটিন)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Macrocyclic Lactone | Vermic, Amectin</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ নেমাটোড + এক্টোপ্যারাসাইট</span>
+          <span class="drug-tag warn">⚠ দুগ্ধ গাভীতে সাবধান</span>
+          <span class="drug-tag">SC / Pour-on</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('nitroxynil')">
+        <h4>Nitroxynil Sodium (নাইট্রক্সিনিল)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Halogenated Phenol | Nitroxin-A, Niloxin</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ Fasciola প্রাপ্তবয়স্ক + Haemonchus</span>
+          <span class="drug-tag">SC ইনজেকশন</span>
+          <span class="drug-tag danger">মাংস: ৬০ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('oxyclozanide')">
+        <h4>Oxyclozanide + Tetramisole (অক্সিক্লোজানাইড)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Salicylanilide + Imidazothiazole | Tremacid</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ গর্ভে নিরাপদ</span>
+          <span class="drug-tag">Fasciola প্রাপ্তবয়স্ক + নেমাটোড</span>
+          <span class="drug-tag">দুধ: ১৪ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('niclosamide')">
+        <h4>Niclosamide (নিক্লোসামাইড)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Salicylanilide | Niclovet, Niclosam</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ গর্ভে নিরাপদ</span>
+          <span class="drug-tag">সেস্টোড (ফিতাকৃমি)</span>
+          <span class="drug-tag safe">দুধ: ০ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('piperazine')">
+        <h4>Piperazine Citrate (পাইপেরাজিন)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Piperazine | Pera Vet WSP, P Vet</div>
+        <div class="drug-meta">
+          <span class="drug-tag safe">✔ গর্ভে নিরাপদ</span>
+          <span class="drug-tag">বাছুরের গোলকৃমি</span>
+          <span class="drug-tag safe">দুধ: ০ দিন</span>
+        </div>
+      </div>
+      <div class="drug-card" onclick="openModal('mebendazole')">
+        <h4>Mebendazole (মেবেন্ডাজল)</h4>
+        <div style="font-size:11px;color:#555;margin-bottom:6px">Benzimidazole | Panamox, Ebenda</div>
+        <div class="drug-meta">
+          <span class="drug-tag">নেমাটোড + সেস্টোড</span>
+          <span class="drug-tag warn">⚠ গর্ভে সতর্কতার সাথে</span>
+          <span class="drug-tag safe">দুধ: ০ দিন</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- LIFE CYCLE -->
+
+  <div class="section-card" id="sec-lifecycle">
+    <div class="section-title">🐂 জীবন পর্যায় অনুযায়ী পরিকল্পনা</div>
+    <div class="section-body">
+      <p class="section-subtitle">প্রতিটি পর্যায়ে ক্লিক করুন বিস্তারিত চিকিৎসা সময়সূচি দেখতে</p>
+      <div class="stage-btn" onclick="openModal('newborn')">
+        <span class="stage-icon">🍼</span>
+        <div class="stage-info"><h4>নবজাতক বাছুর (জন্ম–১ মাস)</h4><p>Toxocara, Strongyloides প্রতিরোধ</p></div>
+        <span class="stage-arrow">›</span>
+      </div>
+      <div class="stage-btn" onclick="openModal('young')">
+        <span class="stage-icon">🐄</span>
+        <div class="stage-info"><h4>বর্ধনশীল বাছুর (১–৬ মাস)</h4><p>Albendazole + Triclabendazole+Levamisole</p></div>
+        <span class="stage-arrow">›</span>
+      </div>
+      <div class="stage-btn" onclick="openModal('yearling')">
+        <span class="stage-icon">🐃</span>
+        <div class="stage-info"><h4>গ্রোয়ার/ইয়ার্লিং (৬–১২ মাস)</h4><p>Fasciola ও নেমাটোড সম্পূর্ণ নিয়ন্ত্রণ</p></div>
+        <span class="stage-arrow">›</span>
+      </div>
+      <div class="stage-btn" onclick="openModal('adult')">
+        <span class="stage-icon">🐂</span>
+        <div class="stage-info"><h4>প্রাপ্তবয়স্ক গরু (>১ বছর)</h4><p>বার্ষিক ৪ বার পরিকল্পিত চিকিৎসা</p></div>
+        <span class="stage-arrow">›</span>
+      </div>
+      <div class="stage-btn" onclick="openModal('pregnant')">
+        <span class="stage-icon">🤰</span>
+        <div class="stage-info"><h4>গর্ভবতী গাভী</h4><p>Fenbendazole সবচেয়ে নিরাপদ</p></div>
+        <span class="stage-arrow">›</span>
+      </div>
+      <div class="stage-btn" onclick="openModal('lactating')">
+        <span class="stage-icon">🍼</span>
+        <div class="stage-info"><h4>দুগ্ধবতী গাভী</h4><p>Fenbendazole — দুধ Withdrawal নেই</p></div>
+        <span class="stage-arrow">›</span>
+      </div>
+      <div class="stage-btn" onclick="openModal('bull')">
+        <span class="stage-icon">🐂</span>
+        <div class="stage-info"><h4>প্রজনন ষাঁড় (>১.৫ বছর)</h4><p>বছরে ২ বার মার্চ ও সেপ্টেম্বর</p></div>
+        <span class="stage-arrow">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SEASON -->
+
+  <div class="section-card" id="sec-season">
+    <div class="section-title">📅 মৌসুমী চিকিৎসা ক্যালেন্ডার</div>
+    <div class="section-body">
+      <p class="section-subtitle">মৌসুমে ক্লিক করুন নির্দিষ্ট ওষুধের সুপারিশ দেখতে</p>
+      <div class="season-grid">
+        <div class="season-card s1" onclick="openModal('season1')">
+          <div class="months">মার্চ — মে</div>
+          <h3>🌤️ প্রাক-বর্ষা</h3>
+          <p>উচ্চ ঝুঁকি | হাইপোবায়োটিক লার্ভা সক্রিয়</p>
+        </div>
+        <div class="season-card s2" onclick="openModal('season2')">
+          <div class="months">জুন — সেপ্টেম্বর</div>
+          <h3>🌧️ বর্ষা মৌসুম</h3>
+          <p>সর্বোচ্চ ঝুঁকি | Fasciola বন্যায় ছড়ায়</p>
+        </div>
+        <div class="season-card s3" onclick="openModal('season3')">
+          <div class="months">অক্টোবর — নভেম্বর</div>
+          <h3>🍂 শরৎ/হেমন্ত</h3>
+          <p>সবচেয়ে গুরুত্বপূর্ণ | Fasciola প্রাপ্তবয়স্ক</p>
+        </div>
+        <div class="season-card s4" onclick="openModal('season4')">
+          <div class="months">ডিসেম্বর — ফেব্রুয়ারি</div>
+          <h3>❄️ শীত মৌসুম</h3>
+          <p>সেস্টোড বৃদ্ধি | Schistosoma সক্রিয়</p>
+        </div>
+      </div>
+      <div class="warn-box" style="margin-top:14px">
+        <h4>⚑ বন্যাপ্রবণ এলাকার জন্য বিশেষ নির্দেশনা</h4>
+        সিলেট, সুনামগঞ্জ, নেত্রকোনা, কুড়িগ্রাম, গাইবান্ধায় বর্ষার পরে Nitroxynil SC বা Triclabendazole+Levamisole চিকিৎসা বাধ্যতামূলক। এই এলাকায় বছরে ৩ বার Triclabendazole গ্রুপ দেওয়া বাঞ্ছনীয়।
+      </div>
+    </div>
+  </div>
+
+  <!-- RESISTANCE -->
+
+  <div class="section-card" id="sec-resistance">
+    <div class="section-title">⚠️ ড্রাগ রেজিস্ট্যান্স ব্যবস্থাপনা</div>
+    <div class="section-body">
+      <p class="section-subtitle">প্রতিটি কৌশলে ক্লিক করুন বিস্তারিত জানতে</p>
+      <div class="resist-btn" onclick="openModal('rotation')">
+        <h4>🔄 ড্রাগ রোটেশন কৌশল</h4>
+        <p>প্রতি বছর ওষুধের গ্রুপ পরিবর্তন করুন — একই ওষুধ বারবার দেবেন না</p>
+      </div>
+      <div class="resist-btn" onclick="openModal('famacha')">
+        <h4>👁️ FAMACHA স্কোর পদ্ধতি</h4>
+        <p>চোখের পাতার রঙ দেখে Haemonchus-এর পরিমাণ নির্ধারণ করুন</p>
+      </div>
+      <div class="resist-btn" onclick="openModal('refugia')">
+        <h4>🐄 Refugia বজায় রাখা</h4>
+        <p>পালের ১০-২০% সুস্থ পশুকে ডিওয়ার্মিং থেকে বিরত রাখুন</p>
+      </div>
+      <div class="resist-btn" onclick="openModal('fecrt')">
+        <h4>🔬 FECRT পরীক্ষা পদ্ধতি</h4>
+        <p>চিকিৎসার আগে ও ১৪ দিন পরে মলে ডিমের সংখ্যা পরীক্ষা করুন</p>
+      </div>
+      <div class="resist-btn" onclick="openModal('pasture')">
+        <h4>🌾 চারণভূমি ব্যবস্থাপনা</h4>
+        <p>রোটেশনাল গ্রেজিং + Lymnaea শামুক নিধনে তামার সালফেট ব্যবহার</p>
+      </div>
+      <div class="resist-btn" onclick="openModal('quarantine')">
+        <h4>🚧 কোয়ারেন্টাইন প্রোটোকল</h4>
+        <p>নতুন পশু কেনার পরে ২-৩ সপ্তাহ আলাদা রাখুন ও ডিওয়ার্মিং করুন</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- SHEEP/GOAT -->
+
+  <div class="section-card" id="sec-sheepgoat">
+    <div class="section-title">🐑 ছাগল ও ভেড়ার হেলমিন্থ প্রতিরোধ পরিকল্পনা</div>
+    <div class="section-body">
+      <p class="section-subtitle">ছাগল ও ভেড়ার জন্য বিশেষ ওষুধ মাত্রা ও পরিকল্পনা ক্লিক করে দেখুন</p>
+      <div class="sg-card" onclick="openModal('sg_helminth')">
+        <span class="sg-icon">🔬</span>
+        <div><h4>প্রধান পরজীবী (ছাগল/ভেড়া)</h4><p>Haemonchus, Trichostrongylus, Fasciola, Moniezia</p></div>
+        <span style="margin-left:auto;color:#8B4513;font-size:18px">›</span>
+      </div>
+      <div class="sg-card" onclick="openModal('sg_drugs')">
+        <span class="sg-icon">💊</span>
+        <div><h4>ছাগল/ভেড়ার ওষুধের মাত্রা</h4><p>গরুর চেয়ে আলাদা ডোজ — Albendazole, Levamisole, Ivermectin</p></div>
+        <span style="margin-left:auto;color:#8B4513;font-size:18px">›</span>
+      </div>
+      <div class="sg-card" onclick="openModal('sg_lifecycle')">
+        <span class="sg-icon">🐐</span>
+        <div><h4>ছাগলের জীবন পর্যায় পরিকল্পনা</h4><p>বাচ্চা থেকে গর্ভবতী ছাগল পর্যন্ত চিকিৎসা সময়সূচি</p></div>
+        <span style="margin-left:auto;color:#8B4513;font-size:18px">›</span>
+      </div>
+      <div class="sg-card" onclick="openModal('sg_season')">
+        <span class="sg-icon">📅</span>
+        <div><h4>ছাগল/ভেড়ার মৌসুমী পরিকল্পনা</h4><p>বাংলাদেশের আবহাওয়া অনুযায়ী সময়সূচি</p></div>
+        <span style="margin-left:auto;color:#8B4513;font-size:18px">›</span>
+      </div>
+      <div class="sg-card" onclick="openModal('sg_famacha')">
+        <span class="sg-icon">👁️</span>
+        <div><h4>FAMACHA পদ্ধতি — ছাগল/ভেড়া</h4><p>Haemonchus নির্ধারণে সবচেয়ে কার্যকর পদ্ধতি</p></div>
+        <span style="margin-left:auto;color:#8B4513;font-size:18px">›</span>
+      </div>
+      <div class="sg-card" onclick="openModal('sg_prevention')">
+        <span class="sg-icon">🛡️</span>
+        <div><h4>প্রতিরোধমূলক ব্যবস্থাপনা</h4><p>খামার পরিষ্কার, শামুক নিয়ন্ত্রণ, চারণভূমি ব্যবস্থাপনা</p></div>
+        <span style="margin-left:auto;color:#8B4513;font-size:18px">›</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- WARNINGS -->
+
+  <div class="section-card" id="sec-warnings">
+    <div class="section-title">🚨 গুরুত্বপূর্ণ সতর্কতা ও সুপারিশ</div>
+    <div class="section-body">
+      <p class="section-subtitle">প্রতিটি সতর্কতায় ক্লিক করুন বিস্তারিত জানতে</p>
+      <div class="resist-btn" style="border-left:4px solid #dc3545;" onclick="openModal('w1')">
+        <h4 style="color:#dc3545">১. দেহওজন পরিমাপ বাধ্যতামূলক</h4>
+        <p>অনুমানে ওষুধ দেওয়া ড্রাগ রেজিস্ট্যান্স তৈরি করে</p>
+      </div>
+      <div class="resist-btn" style="border-left:4px solid #dc3545;" onclick="openModal('w2')">
+        <h4 style="color:#dc3545">২. FEC পরীক্ষা করুন</h4>
+        <p>বর্ষার পরে অবশ্যই BLRI বা DLS ল্যাবে পরীক্ষা</p>
+      </div>
+      <div class="resist-btn" style="border-left:4px solid #dc3545;" onclick="openModal('w3')">
+        <h4 style="color:#dc3545">৩. Withdrawal Period কঠোরভাবে মানুন</h4>
+        <p>না মানলে দুধ ও মাংসে ওষুধ অবশিষ্ট থাকে</p>
+      </div>
+      <div class="resist-btn" style="border-left:4px solid #e67e22;" onclick="openModal('w4')">
+        <h4 style="color:#e67e22">৪. Levamisole সতর্কতা</h4>
+        <p>দুর্বল পশুতে Cholinergic বিষক্রিয়ার ঝুঁকি</p>
+      </div>
+      <div class="resist-btn" style="border-left:4px solid #e67e22;" onclick="openModal('w5')">
+        <h4 style="color:#e67e22">৫. Albendazole গর্ভ নিষেধ</h4>
+        <p>গর্ভের প্রথম ৪৫ দিন ও শেষ ৩০ দিনে সম্পূর্ণ নিষিদ্ধ</p>
+      </div>
+      <div class="resist-btn" style="border-left:4px solid #28a745;" onclick="openModal('w6')">
+        <h4 style="color:#28a745">৬. শামুক নিয়ন্ত্রণ করুন</h4>
+        <p>Fasciola প্রতিরোধে Lymnaea শামুক নিধন অপরিহার্য</p>
+      </div>
+      <div class="resist-btn" style="border-left:4px solid #28a745;" onclick="openModal('w7')">
+        <h4 style="color:#28a745">৭. নতুন পশু কোয়ারেন্টাইন করুন</h4>
+        <p>খামারে আনার আগে আলাদা রেখে ডিওয়ার্মিং করুন</p>
+      </div>
+      <div class="notice" style="margin-top:14px">
+        📋 এই পরিকল্পনা BLRI ও FAO/WHO নির্দেশিকার উপর ভিত্তি করে প্রস্তুত।<br>
+        <strong>যেকোনো চিকিৎসার আগে অভিজ্ঞ রেজিস্টার্ড ভেটেরিনারি চিকিৎসকের পরামর্শ নেওয়া বাধ্যতামূলক।</strong>
+      </div>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<!-- BOTTOM NAV -->
+
+<div class="bottom-nav">
+  <button class="nav-item active" id="nav-home" onclick="showSection('home')">
+    <span class="nav-icon">🏠</span><span class="nav-label">হোম</span>
+  </button>
+  <button class="nav-item" id="nav-drugs" onclick="showSection('drugs')">
+    <span class="nav-icon">💊</span><span class="nav-label">ওষুধ</span>
+  </button>
+  <button class="nav-item" id="nav-lifecycle" onclick="showSection('lifecycle')">
+    <span class="nav-icon">🐂</span><span class="nav-label">পর্যায়</span>
+  </button>
+  <button class="nav-item" id="nav-season" onclick="showSection('season')">
+    <span class="nav-icon">📅</span><span class="nav-label">মৌসুম</span>
+  </button>
+  <button class="nav-item" id="nav-sheepgoat" onclick="showSection('sheepgoat')">
+    <span class="nav-icon">🐑</span><span class="nav-label">ছাগল/ভেড়া</span>
+  </button>
+</div>
+
+<!-- MODAL -->
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModalOutside(event)">
+  <div class="modal" id="modalBox">
+    <div class="modal-handle"></div>
+    <div class="modal-header">
+      <h3 id="modalTitle"></h3>
+      <button class="modal-close" onclick="closeModal()">✕</button>
+    </div>
+    <div class="modal-body" id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// ===== NAVIGATION =====
+function showSection(name) {
+  document.querySelectorAll('.section-card').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-item').forEach(n => n.classList.remove('active'));
+  document.querySelectorAll('.drawer-item').forEach(d => d.classList.remove('active'));
+  document.getElementById('sec-' + name).classList.add('active');
+  const nav = document.getElementById('nav-' + name);
+  if (nav) nav.classList.add('active');
+  else document.getElementById('nav-home').classList.add('active');
+  window.scrollTo(0, 0);
+}
+
+// ===== DRAWER =====
+function openDrawer() {
+  document.getElementById('drawer').classList.add('open');
+  document.getElementById('overlay').classList.add('open');
+}
+function closeDrawer() {
+  document.getElementById('drawer').classList.remove('open');
+  document.getElementById('overlay').classList.remove('open');
+}
+
+// ===== MODAL =====
+const modalData = {
+  // HELMINTH TYPES
+  nematode: {
+    title: '🔴 নেমাটোড (গোলকৃমি)',
+    body: `
+      <h4>বাংলাদেশে প্রচলিত প্রজাতি</h4>
+      <ul>
+        <li><i>Haemonchus contortus</i> — রক্তশোষী, মারাত্মক রক্তশূন্যতা</li>
+        <li><i>Trichostrongylus spp.</i> — ক্ষুদ্রান্ত্রের কৃমি</li>
+        <li><i>Cooperia spp.</i> — ক্ষুদ্রান্ত্র ও পাকস্থলী</li>
+        <li><i>Toxocara vitulorum</i> — নবজাতক বাছুরের প্রধান কৃমি</li>
+        <li><i>Dictyocaulus viviparus</i> — ফুসফুসের কৃমি (হুপিং কাফ)</li>
+        <li><i>Strongyloides papillosus</i> — ত্বক ভেদ করে প্রবেশ করে</li>
+      </ul>
+      <h4>আক্রান্ত অঙ্গ</h4>
+      <p>পাকস্থলী, ক্ষুদ্রান্ত্র, ফুসফুস, ত্বক</p>
+      <h4>লক্ষণসমূহ</h4>
+      <ul>
+        <li>রক্তশূন্যতা (FAMACHA স্কোর বৃদ্ধি)</li>
+        <li>ডায়রিয়া ও কৃশতা</li>
+        <li>ফুসফুসের কৃমিতে কাশি ও শ্বাসকষ্ট</li>
+        <li>বাছুরের ক্ষেত্রে মৃত্যু পর্যন্ত হতে পারে</li>
+      </ul>
+      <h4>কার্যকর ওষুধ</h4>
+      <p><span class="modal-tag mt-green">Albendazole</span><span class="modal-tag mt-green">Fenbendazole</span><span class="modal-tag mt-blue">Levamisole</span><span class="modal-tag mt-blue">Ivermectin</span></p>
+      <h4>মারাত্মকতা</h4>
+      <p>🔴 <strong>অতি উচ্চ</strong> — বিশেষত Haemonchus contortus বাংলাদেশে সবচেয়ে বেশি ক্ষতিকর</p>`
+  },
+  trematode: {
+    title: '🟡 ট্রেমাটোড (চ্যাপটাকৃমি/ফ্লুক)',
+    body: `
+      <h4>বাংলাদেশে প্রচলিত প্রজাতি</h4>
+      <ul>
+        <li><i>Fasciola gigantica</i> — যকৃতের ফ্লুক, সবচেয়ে ক্ষতিকর</li>
+        <li><i>Paramphistomum cervi, P. explanatum</i> — রুমেন ফ্লুক</li>
+        <li><i>Schistosoma spindale</i> — রক্তনালির কৃমি</li>
+      </ul>
+      <h4>বিস্তারের মাধ্যম</h4>
+      <p><strong>Lymnaea</strong> শামুক হলো Fasciola-র মধ্যবর্তী পোষক। বর্ষায় বন্যার পানিতে metacercariae ছড়িয়ে পড়ে।</p>
+      <h4>লক্ষণসমূহ</h4>
+      <ul>
+        <li>যকৃৎ ক্ষতি ও হাইড্রোথোরাক্স</li>
+        <li>থুতনির নিচে পানি জমা (Bottle jaw)</li>
+        <li>হঠাৎ মৃত্যু (তীব্র সংক্রমণে)</li>
+        <li>দুধ উৎপাদন হ্রাস</li>
+      </ul>
+      <h4>কার্যকর ওষুধ</h4>
+      <p><span class="modal-tag mt-green">Triclabendazole</span><span class="modal-tag mt-blue">Nitroxynil SC</span><span class="modal-tag mt-yellow">Oxyclozanide</span><span class="modal-tag mt-yellow">Hexachlorophene</span></p>
+      <h4>বিশেষ নোট</h4>
+      <p>🌊 বন্যাপ্রবণ এলাকায় বর্ষার পরে অবশ্যই Triclabendazole দিন। শামুক নিধনে <strong>তামার সালফেট (CuSO₄)</strong> ব্যবহার করুন।</p>`
+  },
+  cestode: {
+    title: '🟠 সেস্টোড (ফিতাকৃমি)',
+    body: `
+      <h4>বাংলাদেশে প্রচলিত প্রজাতি</h4>
+      <ul>
+        <li><i>Moniezia expansa, M. benedeni</i> — ছোট পশুর ক্ষুদ্রান্ত্রে</li>
+        <li><i>Taenia saginata (larva)</i> — গরুর পেশীতে সিস্টিসার্কাস</li>
+        <li><i>Echinococcus granulosus</i> — যকৃত ও ফুসফুসে হাইডাটিড সিস্ট</li>
+      </ul>
+      <h4>জনস্বাস্থ্য গুরুত্ব</h4>
+      <p>⚠️ Taenia saginata ও Echinococcus গরু থেকে মানুষে সংক্রমিত হতে পারে — জনস্বাস্থ্য ঝুঁকি রয়েছে!</p>
+      <h4>লক্ষণসমূহ</h4>
+      <ul>
+        <li>পুষ্টি ঘাটতি ও ওজন হ্রাস</li>
+        <li>মলে ফিতার মতো কৃমির খণ্ড দেখা যায়</li>
+        <li>পেট ফোলা (Moniezia-তে)</li>
+      </ul>
+      <h4>কার্যকর ওষুধ</h4>
+      <p><span class="modal-tag mt-green">Niclosamide</span><span class="modal-tag mt-blue">Albendazole</span><span class="modal-tag mt-yellow">Praziquantel</span><span class="modal-tag mt-yellow">Hexachlorophene</span></p>
+      <h4>মারাত্মকতা</h4>
+      <p>🟠 <strong>মাঝারি</strong> — কিন্তু জনস্বাস্থ্য ঝুঁকির কারণে অত্যন্ত গুরুত্বপূর্ণ</p>`
+  },
+
+  // DRUGS
+  albendazole: {
+    title: '💊 Albendazole (অ্যালবেন্ডাজল)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Benzimidazole</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Helmex (RENATA), Almex (SQUARE) + ১০টি</span></div>
+      <div class="info-row"><span class="info-label">গরুর মাত্রা</span><span class="info-val">৭.৫ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">প্রয়োগ পথ</span><span class="info-val">মুখে (বোলাস)</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">৬০ ঘণ্টা (২.৫ দিন)</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">২৭ দিন</span></div>
+      <h4>কার্যকর পরজীবী</h4>
+      <p>✅ নেমাটোড (সব পর্যায়) + ট্রেমাটোড + সেস্টোড — সত্যিকারের ব্রড-স্পেকট্রাম ওষুধ</p>
+      <h4>গর্ভাবস্থায় ব্যবহার</h4>
+      <p>⛔ <strong>গর্ভের প্রথম ৪৫ দিন সম্পূর্ণ নিষিদ্ধ</strong> — টেরাটোজেনিক প্রভাব আছে।<br>শেষ ৩০ দিনেও এড়িয়ে চলুন।</p>
+      <h4>বিশেষ ব্যবহার</h4>
+      <p>শীতকালে Niclosamide-এর সাথে একযোগে ব্যবহার করুন সেস্টোড + Fasciola প্রাপ্তবয়স্ক নিয়ন্ত্রণে।</p>`
+  },
+  fenbendazole: {
+    title: '💊 Fenbendazole (ফেনবেন্ডাজল)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Benzimidazole</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Peraclear (TECHNO), Fenzol Vet (ACME)</span></div>
+      <div class="info-row"><span class="info-label">গরুর মাত্রা</span><span class="info-val">৫-৭.৫ মিগ্রা/কেজি PO, ৩-৫ দিন ধারাবাহিক</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val"><strong>০ দিন</strong> 🟢</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৮ দিন</span></div>
+      <h4>বিশেষ গুণাবলী</h4>
+      <ul>
+        <li>✅ গর্ভাবস্থায় সম্পূর্ণ নিরাপদ — সব ত্রৈমাসিকে ব্যবহার করা যায়</li>
+        <li>✅ দুগ্ধবতী গাভীতে দুধ ফেলতে হয় না</li>
+        <li>✅ হাইপোবায়োটিক লার্ভাসহ সব পর্যায়ের নেমাটোড কার্যকর</li>
+        <li>✅ Postpartum rise নিয়ন্ত্রণে সবচেয়ে ভালো</li>
+      </ul>
+      <h4>ব্যবহারের সময়</h4>
+      <p>গর্ভবতী গাভী (৩-৫ মাস বয়সী গর্ভ), দুগ্ধবতী গাভী (প্রসবের ২ সপ্তাহ পরে), প্রাক-বর্ষায় প্রাপ্তবয়স্ক গরু।</p>`
+  },
+  triclabendazole: {
+    title: '💊 Triclabendazole (ট্রিক্লাবেন্ডাজল)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Halogenated Benzimidazole</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Acinex (RENATA), Pasinex (NOVARTIS)</span></div>
+      <div class="info-row"><span class="info-label">গরুর মাত্রা</span><span class="info-val">১২ মিগ্রা/কেজি PO, একক মাত্রা</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">২৮ দিন ⚠️</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৫৬ দিন ⚠️</span></div>
+      <h4>বিশেষ বৈশিষ্ট্য</h4>
+      <p>✅ Fasciola gigantica-র <strong>সব পর্যায়</strong> (লার্ভা থেকে প্রাপ্তবয়স্ক) নিয়ন্ত্রণ করে — বাংলাদেশে Fasciola চিকিৎসার সেরা ওষুধ।</p>
+      <h4>ব্যবহারের সময়</h4>
+      <p>মে-জুন (বর্ষার আগে) ও অক্টোবর-নভেম্বর (বর্ষার পরে)। বন্যাপ্রবণ এলাকায় বছরে ৩ বার।</p>
+      <h4>গর্ভে ব্যবহার</h4>
+      <p>✅ গর্ভাবস্থায় নিরাপদ বলে বিবেচিত।</p>`
+  },
+  triclablevamisole: {
+    title: '💊 Triclabendazole + Levamisole কম্বিনেশন',
+    body: `
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Endex (NOVARTIS), Levex (TECHNO) + ১১টি</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা</span><span class="info-val">Triclab: ১২ মিগ্রা/কেজি + Lev: ৭.৫ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">৩০ দিন</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৫৬ দিন</span></div>
+      <h4>কেন এটি সেরা কম্বিনেশন?</h4>
+      <ul>
+        <li>✅ একই ডোজে Fasciola সব পর্যায় + নেমাটোড উভয় নিয়ন্ত্রণ</li>
+        <li>✅ বর্ষার পরে গরু ও ছাগল/ভেড়ার জন্য আদর্শ</li>
+        <li>✅ খরচ সাশ্রয়ী — দুটি ওষুধ আলাদা না দিয়ে একবারেই</li>
+      </ul>
+      <h4>সতর্কতা</h4>
+      <p>⚠️ গর্ভের প্রথম ত্রৈমাসিকে এড়িয়ে চলুন। দুর্বল পশুতে সাবধানে ব্যবহার করুন।</p>`
+  },
+  levamisole: {
+    title: '💊 Levamisole (লেভামিজল)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Imidazothiazole (Tetramisole)</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Ralnex (NOVARTIS), Leva Vet (ACME) + ২টি</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা (PO)</span><span class="info-val">৭.৫ মিগ্রা/কেজি মুখে</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা (SC/IM)</span><span class="info-val">৫ মিগ্রা/কেজি ইনজেকশন</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">৩ দিন</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৭ দিন</span></div>
+      <h4>কার্যকর পরজীবী</h4>
+      <p>Haemonchus, Cooperia, Trichostrongylus, <strong>Dictyocaulus viviparus (ফুসফুসের কৃমি)</strong></p>
+      <h4>⚠️ বিষক্রিয়ার লক্ষণ</h4>
+      <p>ওভারডোজে: কাঁপুনি, লালা ঝরা, পেশী সংকোচন (Cholinergic signs)।<br>
+      <strong>অবশ্যই সঠিক ওজন মেপে মাত্রা নির্ধারণ করুন।</strong></p>
+      <h4>বিশেষ সতর্কতা</h4>
+      <p>দুর্বল ও অসুস্থ পশুতে সতর্কতার সাথে ব্যবহার করুন। Atropine হলো antidote।</p>`
+  },
+  ivermectin: {
+    title: '💊 Ivermectin (আইভারমেকটিন)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Macrocyclic Lactone</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Vermic (TECHNO), Amectin (RENATA) + ১৩টি</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা</span><span class="info-val">০.২ মিগ্রা/কেজি SC বা Pour-on</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">২৮ দিন ⚠️</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৪৯ দিন ⚠️</span></div>
+      <h4>বিশেষ গুণ — ডুয়াল অ্যাকশন</h4>
+      <ul>
+        <li>✅ নেমাটোড (পরিপাকতন্ত্র ও ফুসফুস)</li>
+        <li>✅ এক্টোপ্যারাসাইট: মাইট, উকুন, মাছি, গ্যাস্ট্রোফিলাস</li>
+      </ul>
+      <h4>ব্যবহারের সময়</h4>
+      <p>নবজাতক বাছুর (২১-৩০ দিন), Dry-off পিরিয়ড, প্রজনন ষাঁড় (বছরে ২ বার)।</p>
+      <h4>সতর্কতা</h4>
+      <p>⚠️ দুগ্ধবতী গাভীতে দীর্ঘ Withdrawal Period-এর কারণে সতর্কতার সাথে ব্যবহার করুন। Dry period-এ নিরাপদ।</p>`
+  },
+  nitroxynil: {
+    title: '💊 Nitroxynil Sodium (নাইট্রক্সিনিল)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Halogenated Phenol</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Nitroxin-A (ACME), Niloxin (SK+F) + ৬টি</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা</span><span class="info-val">১০ মিগ্রা/কেজি SC, একক মাত্রা</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">৩০ দিন ⚠️</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৬০ দিন ⚠️</span></div>
+      <h4>বিশেষ সুবিধা</h4>
+      <p>✅ একটি SC ইনজেকশনে Fasciola প্রাপ্তবয়স্ক ও প্রি-অ্যাডাল্ট + Haemonchus + Paramphistomum — তিন ধরনের কৃমি একযোগে।</p>
+      <h4>ইনজেকশন পরবর্তী</h4>
+      <p>ইনজেকশন স্থানে সাময়িক গোটা হতে পারে — এটি স্বাভাবিক ও কয়েকদিনে মিলে যায়।</p>
+      <h4>শরৎ/হেমন্তের সেরা পছন্দ</h4>
+      <p>অক্টোবর-নভেম্বরে Dry period গাভীর জন্য এটি সবচেয়ে কার্যকর পছন্দ।</p>`
+  },
+  oxyclozanide: {
+    title: '💊 Oxyclozanide + Tetramisole',
+    body: `
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Tremacid (ACME), Tetrainid (TECHNO) + ২টি</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা</span><span class="info-val">Oxyclo: ১০ মিগ্রা/কেজি + Tetra: ৭.৫ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">১৪ দিন</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">২১ দিন</span></div>
+      <h4>কার্যকর পরজীবী</h4>
+      <p>Fasciola প্রাপ্তবয়স্ক + Paramphistomum + নেমাটোড একযোগে।</p>
+      <h4>গর্ভে নিরাপদ</h4>
+      <p>✅ গর্ভাবস্থায় ব্যবহারযোগ্য। Dry period গাভীতে সবচেয়ে ভালো ব্যবহার।</p>`
+  },
+  niclosamide: {
+    title: '💊 Niclosamide (নিক্লোসামাইড)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Salicylanilide (Niclosamide)</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Niclovet (FNF), Niclosam (CHEMIST)</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা</span><span class="info-val">৬৫ মিগ্রা/কেজি PO, একক মাত্রা</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">০ দিন 🟢</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৭ দিন</span></div>
+      <h4>বিশেষত্ব</h4>
+      <p>✅ সেস্টোড (Moniezia spp. ফিতাকৃমি)-এর বিরুদ্ধে সবচেয়ে কার্যকর।<br>✅ গর্ভে সম্পূর্ণ নিরাপদ।</p>
+      <h4>শীতকালীন ব্যবহার</h4>
+      <p>ডিসেম্বর-জানুয়ারিতে Albendazole-এর সাথে একযোগে ব্যবহার করুন — সেস্টোড + Fasciola উভয় নিয়ন্ত্রণ হবে।</p>`
+  },
+  piperazine: {
+    title: '💊 Piperazine Citrate (পাইপেরাজিন)',
+    body: `
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Pera Vet WSP 100 (ACME), P Vet (OPSONIN) + ১৫টি</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা</span><span class="info-val">২২০ মিগ্রা/কেজি PO (পানিতে মিশিয়ে)</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">০ দিন 🟢</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">৩ দিন</span></div>
+      <h4>প্রধান ব্যবহার</h4>
+      <p>নবজাতক বাছুরের Toxocara vitulorum (গোলকৃমি) চিকিৎসায় সবচেয়ে নিরাপদ ও সস্তা ওষুধ।</p>
+      <h4>বিশেষ নোট</h4>
+      <p>✅ গর্ভে নিরাপদ, দুধে কোনো Withdrawal নেই। বাছুরের জন্য ১৪-২১ দিনে ১ম ডোজের পরে ব্যবহার করুন।</p>`
+  },
+  mebendazole: {
+    title: '💊 Mebendazole (মেবেন্ডাজল)',
+    body: `
+      <div class="info-row"><span class="info-label">ওষুধ গ্রুপ</span><span class="info-val">Benzimidazole</span></div>
+      <div class="info-row"><span class="info-label">বাংলাদেশে ব্র্যান্ড</span><span class="info-val">Panamox (JAYSON), Ebenda (Ethical)</span></div>
+      <div class="info-row"><span class="info-label">মাত্রা</span><span class="info-val">১৫ মিগ্রা/কেজি PO, ৫ দিন</span></div>
+      <div class="info-row"><span class="info-label">দুধ Withdrawal</span><span class="info-val">০ দিন 🟢</span></div>
+      <div class="info-row"><span class="info-label">মাংস Withdrawal</span><span class="info-val">১৪ দিন</span></div>
+      <h4>কার্যকর পরজীবী</h4>
+      <p>নেমাটোড + সেস্টোড (Moniezia)। ফ্লুকের বিরুদ্ধে কার্যকর নয়।</p>
+      <h4>গর্ভে ব্যবহার</h4>
+      <p>⚠️ সতর্কতার সাথে ব্যবহার করুন — Albendazole-এর মতো কঠোর নিষেধ না থাকলেও গর্ভে এড়িয়ে চলা ভালো।</p>`
+  },
+
+  // LIFE STAGES
+  newborn: {
+    title: '🍼 নবজাতক বাছুর (জন্ম–১ মাস)',
+    body: `
+      <h4>চিকিৎসা সময়সূচি</h4>
+      <div class="info-row"><span class="info-label">৭ম দিন</span><span class="info-val">Fenbendazole ৫ মিগ্রা/কেজি PO, ৩ দিন ধারাবাহিক</span></div>
+      <div class="info-row"><span class="info-label">১৪-২১ দিন</span><span class="info-val">Piperazine Citrate ২২০ মিগ্রা/কেজি, পানিতে মিশিয়ে</span></div>
+      <div class="info-row"><span class="info-label">২১-৩০ দিন</span><span class="info-val">Ivermectin ০.২ মিগ্রা/কেজি SC, একক মাত্রা</span></div>
+      <h4>লক্ষ্য পরজীবী</h4>
+      <p>🎯 Toxocara vitulorum (বাছুরের গোলকৃমি)<br>🎯 Strongyloides papillosus<br>🎯 মাইট ও উকুন (Ivermectin)</p>
+      <h4>বিশেষ নোট</h4>
+      <p>Toxocara vitulorum মায়ের কোলোস্ট্রাম ও দুধের মাধ্যমে সংক্রমিত হয় (Vertical transmission)। তাই মায়ের Dry-off-এ Ivermectin দেওয়া গুরুত্বপূর্ণ।</p>`
+  },
+  young: {
+    title: '🐄 বর্ধনশীল বাছুর (১–৬ মাস)',
+    body: `
+      <div class="info-row"><span class="info-label">১ মাস বয়সে</span><span class="info-val">Albendazole ৭.৫ মিগ্রা/কেজি PO — ব্রড-স্পেকট্রাম</span></div>
+      <div class="info-row"><span class="info-label">৩ মাস বয়সে</span><span class="info-val">Triclabendazole + Levamisole (Endex) PO</span></div>
+      <div class="info-row"><span class="info-label">৫-৬ মাস (মে-জুন)</span><span class="info-val">Levamisole ৭.৫ মিগ্রা/কেজি — বর্ষার আগে</span></div>
+      <h4>লক্ষ্য পরজীবী</h4>
+      <p>১ মাসে: নেমাটোড + সেস্টোড<br>৩ মাসে: Haemonchus + Fasciola প্রি-অ্যাডাল্ট<br>৫-৬ মাসে: নেমাটোড + Dictyocaulus (ফুসফুস)</p>`
+  },
+  yearling: {
+    title: '🐃 গ্রোয়ার/ইয়ার্লিং (৬–১২ মাস)',
+    body: `
+      <div class="info-row"><span class="info-label">মে-জুন (বর্ষার আগে)</span><span class="info-val">Triclabendazole ১২ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">অক্টোবর-নভেম্বর (বর্ষার পরে)</span><span class="info-val">Triclabendazole + Levamisole (Endex) PO</span></div>
+      <div class="info-row"><span class="info-label">বিকল্প (SC পদ্ধতি)</span><span class="info-val">Nitroxynil Sodium ১০ মিগ্রা/কেজি SC</span></div>
+      <h4>লক্ষ্য পরজীবী</h4>
+      <p>🎯 Fasciola gigantica — সব পর্যায়<br>🎯 Haemonchus + Paramphistomum<br>🎯 সামগ্রিক নেমাটোড</p>`
+  },
+  adult: {
+    title: '🐂 প্রাপ্তবয়স্ক গরু (>১ বছর) — বার্ষিক ক্যালেন্ডার',
+    body: `
+      <div class="info-row"><span class="info-label">মার্চ-এপ্রিল (প্রাক-বর্ষা)</span><span class="info-val">Levamisole ৭.৫ মিগ্রা/কেজি PO বা Fenbendazole ৭.৫ মিগ্রা/কেজি ৫ দিন</span></div>
+      <div class="info-row"><span class="info-label">সেপ্টেম্বর-অক্টোবর (বর্ষার পরে)</span><span class="info-val">Triclabendazole + Levamisole (Endex) PO</span></div>
+      <div class="info-row"><span class="info-label">অক্টোবর-নভেম্বর (SC বিকল্প)</span><span class="info-val">Nitroxynil Sodium ১০ মিগ্রা/কেজি SC</span></div>
+      <div class="info-row"><span class="info-label">ডিসেম্বর-জানুয়ারি (শীত)</span><span class="info-val">Niclosamide ৬৫ মিগ্রা/কেজি + Albendazole ৭.৫ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">Schistosoma সন্দেহে</span><span class="info-val">Antimony Preparation IV (ভেটেরিনারি চিকিৎসক লাগবে)</span></div>
+      <h4>মোট: বছরে কমপক্ষে ৪ বার ডিওয়ার্মিং</h4>`
+  },
+  pregnant: {
+    title: '🤰 গর্ভবতী গাভীর চিকিৎসা পরিকল্পনা',
+    body: `
+      <div class="info-row"><span class="info-label">গর্ভের ৩-৫ মাসে</span><span class="info-val">Fenbendazole ৫ মিগ্রা/কেজি PO, ৩-৫ দিন</span></div>
+      <div class="info-row"><span class="info-label">Dry-off (প্রসবের ৪-৬ সপ্তাহ আগে)</span><span class="info-val">Ivermectin ০.২ মিগ্রা/কেজি SC — vertical transmission প্রতিরোধ</span></div>
+      <h4>⛔ যে ওষুধগুলো এড়িয়ে চলবেন</h4>
+      <ul>
+        <li>❌ Albendazole — প্রথম ৪৫ দিন ও শেষ ৩০ দিন সম্পূর্ণ নিষিদ্ধ</li>
+        <li>⚠️ Levamisole — প্রথম ত্রৈমাসিকে এড়িয়ে চলুন</li>
+        <li>❌ Antimony Preparation — গর্ভে সম্পূর্ণ নিষিদ্ধ</li>
+      </ul>
+      <h4>✅ নিরাপদ ওষুধ</h4>
+      <p>Fenbendazole (সবচেয়ে নিরাপদ), Triclabendazole (নিরাপদ), Oxyclozanide (নিরাপদ), Niclosamide (নিরাপদ), Piperazine (নিরাপদ)</p>`
+  },
+  lactating: {
+    title: '🍼 দুগ্ধবতী গাভীর চিকিৎসা',
+    body: `
+      <div class="info-row"><span class="info-label">প্রসবের ২ সপ্তাহ পরে</span><span class="info-val">Fenbendazole ৭.৫ মিগ্রা/কেজি PO, ৫ দিন (দুধ বাতিল নেই!)</span></div>
+      <div class="info-row"><span class="info-label">Dry period শুরুতে</span><span class="info-val">Oxyclozanide+Tetramisole (Tremacid) PO</span></div>
+      <div class="info-row"><span class="info-label">Dry period বিকল্প</span><span class="info-val">Nitroxynil Sodium ১০ মিগ্রা/কেজি SC (দুধ উৎপাদন বন্ধে)</span></div>
+      <h4>Fenbendazole কেন সেরা?</h4>
+      <p>✅ দুধের Withdrawal Period ০ দিন — দুগ্ধবতী গাভীতে দুধ ফেলতে হয় না।<br>✅ Postpartum rise (প্রসব পরবর্তী কৃমি বৃদ্ধি) প্রতিরোধে সবচেয়ে কার্যকর।</p>
+      <h4>Dry period-এ কি করবেন?</h4>
+      <p>দুধ বন্ধ হওয়ার পরপরই Oxyclozanide বা Nitroxynil SC দিন — Fasciola + Paramphistomum উভয় নিয়ন্ত্রণ হবে।</p>`
+  },
+  bull: {
+    title: '🐂 প্রজনন ষাঁড়ের চিকিৎসা পরিকল্পনা',
+    body: `
+      <div class="info-row"><span class="info-label">মার্চ (প্রজনন মৌসুমের আগে)</span><span class="info-val">Triclabendazole+Levamisole (Endex) + Ivermectin SC</span></div>
+      <div class="info-row"><span class="info-label">সেপ্টেম্বর (পরবর্তী মৌসুমের আগে)</span><span class="info-val">একই কম্বিনেশন পুনরায়</span></div>
+      <h4>কেন বছরে ২ বার?</h4>
+      <p>প্রজনন ষাঁড়ের সুস্বাস্থ্য ও শুক্রাণুর মান নিশ্চিত করতে প্রজনন মৌসুমের <strong>৬ সপ্তাহ আগে</strong> ডিওয়ার্মিং করুন।</p>
+      <h4>Ivermectin কেন?</h4>
+      <p>এক্টোপ্যারাসাইট (মাইট, উকুন) শুক্রাণুর মান কমায় — Ivermectin একযোগে এগুলো নিয়ন্ত্রণ করে।</p>`
+  },
+
+  // SEASONS
+  season1: {
+    title: '🌤️ প্রাক-বর্ষা চিকিৎসা (মার্চ–মে)',
+    body: `
+      <h4>পরজীবী ঝুঁকির কারণ</h4>
+      <ul>
+        <li>হাইপোবায়োটিক নেমাটোড লার্ভা সক্রিয় হয়</li>
+        <li>মাঠে লার্ভার ঘনত্ব বাড়ে</li>
+        <li>Dictyocaulus (ফুসফুসের কৃমি) সক্রিয়</li>
+      </ul>
+      <h4>প্রস্তাবিত ওষুধ</h4>
+      <p><span class="modal-tag mt-green">Levamisole (Ralnex)</span> ৭.৫ মিগ্রা/কেজি PO<br>বা<br><span class="modal-tag mt-blue">Fenbendazole (Peraclear)</span> ৭.৫ মিগ্রা/কেজি, ৫ দিন</p>
+      <h4>বিশেষ পরামর্শ</h4>
+      <p>⭐ মাঠে চরার আগেই ট্রিটমেন্ট দিন। Levamisole ফুসফুসের Dictyocaulus-এর বিরুদ্ধে বিশেষ কার্যকর।</p>`
+  },
+  season2: {
+    title: '🌧️ বর্ষা মৌসুম চিকিৎসা (জুন–সেপ্টেম্বর)',
+    body: `
+      <h4>পরজীবী ঝুঁকির কারণ</h4>
+      <ul>
+        <li>Fasciola metacercariae বন্যার পানিতে ছড়ায়</li>
+        <li>Lymnaea শামুক সক্রিয় — Fasciola বিস্তার সর্বোচ্চ</li>
+        <li>নেমাটোড পিক লোড</li>
+        <li>Paramphistomum সংক্রমণ</li>
+      </ul>
+      <h4>প্রস্তাবিত ওষুধ (বর্ষার পরে)</h4>
+      <p><span class="modal-tag mt-green">Triclabendazole+Levamisole (Endex)</span> ১২+৭.৫ মিগ্রা/কেজি PO<br>বা<br><span class="modal-tag mt-blue">Oxyclozanide+Tetramisole (Tremacid)</span> PO</p>
+      <h4>⚠️ জরুরি নির্দেশনা</h4>
+      <p>জলাবদ্ধ মাঠে চরানো সম্পূর্ণ এড়িয়ে চলুন। বন্যার পানি নামলে ৪-৬ সপ্তাহ পরে চরান। শামুকনাশক (CuSO₄) প্রয়োগ করুন।</p>`
+  },
+  season3: {
+    title: '🍂 শরৎ/হেমন্ত চিকিৎসা (অক্টোবর–নভেম্বর)',
+    body: `
+      <h4>কেন সবচেয়ে গুরুত্বপূর্ণ?</h4>
+      <ul>
+        <li>Fasciola প্রি-অ্যাডাল্ট → প্রাপ্তবয়স্ক (বর্ষার ৬-৮ সপ্তাহ পরে)</li>
+        <li>নেমাটোড পিক লোড</li>
+        <li>Paramphistomum গুরুত্বপূর্ণ</li>
+      </ul>
+      <h4>প্রস্তাবিত ওষুধ</h4>
+      <p><span class="modal-tag mt-green">Nitroxynil Sodium SC (Nitroxin-A)</span> ১০ মিগ্রা/কেজি<br>বা<br><span class="modal-tag mt-blue">Triclabendazole+Levamisole+Hexachlorophene কম্বিনেশন</span></p>
+      <h4>Nitroxynil SC-র বিশেষত্ব</h4>
+      <p>✅ একটি ইনজেকশনে Fasciola + Haemonchus উভয় নিয়ন্ত্রণ। বছরের সবচেয়ে গুরুত্বপূর্ণ ডিওয়ার্মিং সেশন।</p>`
+  },
+  season4: {
+    title: '❄️ শীত মৌসুম চিকিৎসা (ডিসেম্বর–ফেব্রুয়ারি)',
+    body: `
+      <h4>পরজীবী ঝুঁকির কারণ</h4>
+      <ul>
+        <li>সেস্টোড (Moniezia) বৃদ্ধি পায়</li>
+        <li>Fasciola প্রাপ্তবয়স্ক যকৃতে স্থায়ী হয়</li>
+        <li>Schistosoma সক্রিয়</li>
+      </ul>
+      <h4>প্রস্তাবিত ওষুধ</h4>
+      <p><span class="modal-tag mt-green">Niclosamide (Niclovet)</span> ৬৫ মিগ্রা/কেজি PO<br>+<br><span class="modal-tag mt-blue">Albendazole (Helmex)</span> ৭.৫ মিগ্রা/কেজি PO</p>
+      <h4>Schistosoma সন্দেহে</h4>
+      <p>⚠️ Antimony Preparation (Antihomate) IV ইনজেকশন — <strong>অভিজ্ঞ ভেটেরিনারি চিকিৎসকের তত্ত্বাবধানে</strong> দিন। শীতে শরীরের ওজন বৃদ্ধি নিশ্চিত করুন।</p>`
+  },
+
+  // RESISTANCE
+  rotation: {
+    title: '🔄 ড্রাগ রোটেশন কৌশল',
+    body: `
+      <h4>কেন রোটেশন দরকার?</h4>
+      <p>একই ওষুধ বারবার ব্যবহার করলে পরজীবী প্রতিরোধী (Resistant) হয়ে যায়। রোটেশনে এটি রোধ করা যায়।</p>
+      <h4>বছরওয়ারি রোটেশন পরিকল্পনা</h4>
+      <div class="info-row"><span class="info-label">বছর ১</span><span class="info-val">Benzimidazole (Albendazole)</span></div>
+      <div class="info-row"><span class="info-label">বছর ২</span><span class="info-val">Imidazothiazole (Levamisole)</span></div>
+      <div class="info-row"><span class="info-label">বছর ৩</span><span class="info-val">Nitroxynil Group বা Macrocyclic Lactone</span></div>
+      <div class="info-row"><span class="info-label">বছর ৪</span><span class="info-val">পুনরায় বছর ১-এর ওষুধ</span></div>
+      <h4>বাংলাদেশে প্রাসঙ্গিকতা</h4>
+      <p>একই ওষুধে প্রতিরোধী পরজীবী জনগোষ্ঠী তৈরি হলে আর কোনো ওষুধ কাজ করে না — এটি খামারের জন্য বিপর্যয়কর।</p>`
+  },
+  famacha: {
+    title: '👁️ FAMACHA স্কোর পদ্ধতি',
+    body: `
+      <h4>কী এটি?</h4>
+      <p>চোখের পাতার মিউকাস মেমব্রেনের রঙ দেখে Haemonchus contortus-এর বোঝা (Worm burden) অনুমান করার পদ্ধতি।</p>
+      <h4>স্কোর ও চিকিৎসা</h4>
+      <div class="info-row"><span class="info-label">স্কোর ১ (গাঢ় লাল)</span><span class="info-val">✅ চিকিৎসা নেই</span></div>
+      <div class="info-row"><span class="info-label">স্কোর ২ (লাল)</span><span class="info-val">✅ চিকিৎসা নেই</span></div>
+      <div class="info-row"><span class="info-label">স্কোর ৩ (গোলাপি)</span><span class="info-val">⚠️ পর্যবেক্ষণ করুন</span></div>
+      <div class="info-row"><span class="info-label">স্কোর ৪ (ফ্যাকাশে)</span><span class="info-val">🔴 তাৎক্ষণিক চিকিৎসা</span></div>
+      <div class="info-row"><span class="info-label">স্কোর ৫ (সাদা)</span><span class="info-val">🆘 জরুরি চিকিৎসা</span></div>
+      <h4>চিকিৎসার ওষুধ (স্কোর ৪-৫)</h4>
+      <p><span class="modal-tag mt-red">Levamisole</span> বা <span class="modal-tag mt-red">Nitroxynil SC</span> তাৎক্ষণিকভাবে দিন।</p>
+      <h4>সুবিধা</h4>
+      <p>শুধু অসুস্থ পশুকে চিকিৎসা করায় ওষুধের ব্যবহার কমে এবং রেজিস্ট্যান্স ধীরে তৈরি হয়।</p>`
+  },
+  refugia: {
+    title: '🐄 Refugia বজায় রাখা',
+    body: `
+      <h4>Refugia কী?</h4>
+      <p>পালের কিছু পশুকে ডিওয়ার্মিং থেকে বিরত রাখা — যাতে সংবেদনশীল (Susceptible) পরজীবী জিন পুলে থাকে।</p>
+      <h4>কেন জরুরি?</h4>
+      <p>সব পশুকে ডিওয়ার্মিং করলে শুধু প্রতিরোধী পরজীবীরা বেঁচে থাকে — পরে সব পরজীবীই প্রতিরোধী হয়ে যায়।</p>
+      <h4>কীভাবে করবেন?</h4>
+      <div class="info-row"><span class="info-label">বিরত রাখার হার</span><span class="info-val">পালের ১০-২০%</span></div>
+      <div class="info-row"><span class="info-label">কাদের বিরত রাখবেন?</span><span class="info-val">সুস্থ ও স্বাভাবিক ওজনের পশু</span></div>
+      <div class="info-row"><span class="info-label">কাদের চিকিৎসা করবেন?</span><span class="info-val">অসুস্থ ও কম ওজনের পশু</span></div>
+      <h4>ফলাফল</h4>
+      <p>সংবেদনশীল পরজীবী জিন পুলে রাখে — প্রতিরোধী বিস্তার ধীরে হয়।</p>`
+  },
+  fecrt: {
+    title: '🔬 FECRT পরীক্ষা পদ্ধতি',
+    body: `
+      <h4>FECRT কী?</h4>
+      <p>Fecal Egg Count Reduction Test — চিকিৎসার আগে ও পরে মলে ডিমের সংখ্যা তুলনা করে ওষুধের কার্যকারিতা যাচাই।</p>
+      <h4>পদ্ধতি</h4>
+      <div class="info-row"><span class="info-label">চিকিৎসার আগে</span><span class="info-val">মলের নমুনা সংগ্রহ (EPG গণনা)</span></div>
+      <div class="info-row"><span class="info-label">চিকিৎসার ১৪ দিন পরে</span><span class="info-val">আবার মলের নমুনা সংগ্রহ</span></div>
+      <div class="info-row"><span class="info-label">পাঠানোর জায়গা</span><span class="info-val">BLRI বা DLS অনুমোদিত ল্যাব</span></div>
+      <h4>ব্যাখ্যা</h4>
+      <div class="info-row"><span class="info-label">৯৫%+ কমলে</span><span class="info-val">✅ ওষুধ কার্যকর</span></div>
+      <div class="info-row"><span class="info-label">৯৫%-এর কম কমলে</span><span class="info-val">⚠️ প্রতিরোধ সন্দেহ করুন</span></div>
+      <h4>সুপারিশ</h4>
+      <p>প্রতিবছর একবার FECRT করুন — কোন গ্রুপের ওষুধ এখনো কার্যকর তা জানা যাবে।</p>`
+  },
+  pasture: {
+    title: '🌾 চারণভূমি ব্যবস্থাপনা',
+    body: `
+      <h4>মূল কৌশলসমূহ</h4>
+      <ul>
+        <li>🔄 রোটেশনাল গ্রেজিং — একটানা একই মাঠে চরাবেন না</li>
+        <li>🚫 জলাবদ্ধ মাঠ সম্পূর্ণ এড়িয়ে চলুন (বর্ষায়)</li>
+        <li>🐌 Lymnaea শামুক নিধনে তামার সালফেট (CuSO₄) ব্যবহার</li>
+        <li>🧹 মৃত মল নিয়মিত সরান</li>
+      </ul>
+      <h4>শামুক নিয়ন্ত্রণের গুরুত্ব</h4>
+      <p>Fasciola metacercariae-র প্রধান উৎস Lymnaea শামুক — শামুক নিয়ন্ত্রণে সংক্রমণ ৬০-৭০% কমে!</p>
+      <h4>তামার সালফেট প্রয়োগ</h4>
+      <p>বর্ষার আগে ও পরে জলাবদ্ধ স্থানে CuSO₄ দ্রবণ (25 ppm) স্প্রে করুন।</p>`
+  },
+  quarantine: {
+    title: '🚧 কোয়ারেন্টাইন প্রোটোকল',
+    body: `
+      <h4>কেন কোয়ারেন্টাইন দরকার?</h4>
+      <p>নতুন পশুর সাথে প্রতিরোধী পরজীবী অন্য খামার থেকে আমদানি হতে পারে — এটি রোধ করার জন্য।</p>
+      <h4>কোয়ারেন্টাইন পদ্ধতি</h4>
+      <div class="info-row"><span class="info-label">আলাদা রাখার সময়</span><span class="info-val">২-৩ সপ্তাহ</span></div>
+      <div class="info-row"><span class="info-label">চিকিৎসা ওষুধ</span><span class="info-val">Triclabendazole+Levamisole কম্বিনেশন</span></div>
+      <div class="info-row"><span class="info-label">নিশ্চিতকরণ</span><span class="info-val">FECRT করে প্রতিরোধী কৃমি আছে কিনা দেখুন</span></div>
+      <div class="info-row"><span class="info-label">পালে যোগ</span><span class="info-val">FECRT নেগেটিভ হলে</span></div>
+      <h4>গুরুত্ব</h4>
+      <p>একটি নতুন পশু গোটা খামারে প্রতিরোধী পরজীবী ছড়িয়ে দিতে পারে — কোয়ারেন্টাইন এই ঝুঁকি রোধ করে।</p>`
+  },
+
+  // SHEEP/GOAT
+  sg_helminth: {
+    title: '🔬 ছাগল ও ভেড়ার প্রধান পরজীবী',
+    body: `
+      <h4>ছাগল/ভেড়ায় সবচেয়ে বিপজ্জনক পরজীবী</h4>
+      <ul>
+        <li>🔴 <strong>Haemonchus contortus</strong> — রক্তশোষী গোলকৃমি; ছোট পশুর জন্য সবচেয়ে মারাত্মক</li>
+        <li>🟡 <strong>Trichostrongylus colubriformis</strong> — ক্ষুদ্রান্ত্রের কৃমি</li>
+        <li>🟡 <strong>Fasciola gigantica</strong> — যকৃতের ফ্লুক</li>
+        <li>🟠 <strong>Moniezia expansa</strong> — ফিতাকৃমি</li>
+        <li>🔴 <strong>Teladorsagia circumcincta</strong> — ভেড়ার পাকস্থলীর কৃমি</li>
+        <li>🟡 <strong>Paramphistomum cervi</strong> — রুমেন ফ্লুক</li>
+      </ul>
+      <h4>ছাগল-ভেড়ায় বিশেষ ঝুঁকি</h4>
+      <p>ছাগল ও ভেড়া গরুর চেয়ে Haemonchus-এ বেশি সংবেদনশীল। FAMACHA স্কোর নিয়মিত পরীক্ষা করুন।</p>
+      <h4>লক্ষণ যা দেখা দিলে সাথে সাথে চিকিৎসা করুন</h4>
+      <ul>
+        <li>থুতনির নিচে পানি জমা (Bottle jaw)</li>
+        <li>ফ্যাকাশে চোখের পাতা (FAMACHA ৪-৫)</li>
+        <li>ডায়রিয়া ও দুর্বলতা</li>
+        <li>দ্রুত ওজন হ্রাস</li>
+      </ul>`
+  },
+  sg_drugs: {
+    title: '💊 ছাগল/ভেড়ার ওষুধের মাত্রা',
+    body: `
+      <h4>⚠️ গুরুত্বপূর্ণ: ছাগলের মাত্রা গরুর চেয়ে আলাদা!</h4>
+      <div class="info-row"><span class="info-label">Albendazole</span><span class="info-val">৫ মিগ্রা/কেজি PO (গরুতে ৭.৫)</span></div>
+      <div class="info-row"><span class="info-label">Fenbendazole</span><span class="info-val">৫ মিগ্রা/কেজি PO, ৩-৫ দিন</span></div>
+      <div class="info-row"><span class="info-label">Levamisole</span><span class="info-val">৭.৫ মিগ্রা/কেজি PO বা ৫ মিগ্রা SC</span></div>
+      <div class="info-row"><span class="info-label">Ivermectin</span><span class="info-val">০.২ মিগ্রা/কেজি SC (একই মাত্রা)</span></div>
+      <div class="info-row"><span class="info-label">Triclabendazole</span><span class="info-val">১০ মিগ্রা/কেজি PO (ছাগলে কম)</span></div>
+      <div class="info-row"><span class="info-label">Oxyclozanide</span><span class="info-val">১০ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">Niclosamide</span><span class="info-val">৬৫-৭৫ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">Piperazine</span><span class="info-val">২২০ মিগ্রা/কেজি PO (পানিতে)</span></div>
+      <h4>ছাগলে বিশেষ সতর্কতা</h4>
+      <p>⚠️ ছাগল অনেক ওষুধ দ্রুত মেটাবোলাইজ করে — তাই Levamisole-এ বিষক্রিয়ার ঝুঁকি বেশি। সঠিক ওজন মেপে মাত্রা নিন।</p>`
+  },
+  sg_lifecycle: {
+    title: '🐐 ছাগলের জীবন পর্যায় চিকিৎসা পরিকল্পনা',
+    body: `
+      <h4>নবজাতক বাচ্চা (১-৪ সপ্তাহ)</h4>
+      <div class="info-row"><span class="info-label">৭-১০ দিনে</span><span class="info-val">Fenbendazole ৫ মিগ্রা/কেজি PO, ৩ দিন</span></div>
+      <div class="info-row"><span class="info-label">৩ সপ্তাহে</span><span class="info-val">Piperazine ২২০ মিগ্রা/কেজি — Toxocara প্রতিরোধ</span></div>
+      <h4>বর্ধনশীল বাচ্চা (১-৩ মাস)</h4>
+      <div class="info-row"><span class="info-label">৬ সপ্তাহে</span><span class="info-val">Albendazole ৫ মিগ্রা/কেজি PO</span></div>
+      <div class="info-row"><span class="info-label">৩ মাসে</span><span class="info-val">Levamisole ৭.৫ মিগ্রা/কেজি বা Fenbendazole ৫ দিন</span></div>
+      <h4>প্রাপ্তবয়স্ক ছাগল</h4>
+      <div class="info-row"><span class="info-label">মার্চ-এপ্রিল</span><span class="info-val">Levamisole বা Fenbendazole</span></div>
+      <div class="info-row"><span class="info-label">অক্টোবর-নভেম্বর</span><span class="info-val">Triclabendazole+Levamisole (Endex)</span></div>
+      <div class="info-row"><span class="info-label">ডিসেম্বর</span><span class="info-val">Niclosamide + Albendazole</span></div>
+      <h4>গর্ভবতী ছাগী</h4>
+      <div class="info-row"><span class="info-label">গর্ভের মাঝামাঝিতে</span><span class="info-val">Fenbendazole ৫ মিগ্রা/কেজি (সবচেয়ে নিরাপদ)</span></div>
+      <div class="info-row"><span class="info-label">বাচ্চা দেওয়ার আগে</span><span class="info-val">Ivermectin SC — বাচ্চায় সংক্রমণ রোধ</span></div>`
+  },
+  sg_season: {
+    title: '📅 ছাগল/ভেড়ার মৌসুমী পরিকল্পনা',
+    body: `
+      <div class="info-row"><span class="info-label">🌤️ মার্চ-মে (প্রাক-বর্ষা)</span><span class="info-val">Levamisole ৭.৫ মিগ্রা/কেজি PO — বছরের ১ম চিকিৎসা</span></div>
+      <div class="info-row"><span class="info-label">🌧️ জুন-জুলাই (বর্ষার শুরু)</span><span class="info-val">Fenbendazole ৫ মিগ্রা/কেজি ৫ দিন — লার্ভা পিক কমাতে</span></div>
+      <div class="info-row"><span class="info-label">🌧️ আগস্ট-সেপ্টেম্বর (বর্ষার শেষ)</span><span class="info-val">FAMACHA স্কোর দেখে প্রয়োজনমতো Levamisole</span></div>
+      <div class="info-row"><span class="info-label">🍂 অক্টোবর-নভেম্বর (হেমন্ত)</span><span class="info-val">Triclabendazole + Levamisole — সবচেয়ে গুরুত্বপূর্ণ</span></div>
+      <div class="info-row"><span class="info-label">❄️ ডিসেম্বর-ফেব্রুয়ারি (শীত)</span><span class="info-val">Niclosamide + Albendazole — সেস্টোড নিয়ন্ত্রণ</span></div>
+      <h4>ছাগল/ভেড়ায় বিশেষ পরামর্শ</h4>
+      <p>🐑 ভেড়া Haemonchus-এ সবচেয়ে বেশি ক্ষতিগ্রস্ত হয় — বর্ষায় মাসে একবার FAMACHA চেক করুন।<br>🐐 ছাগল চরায় বেছে খায় — মাটির কাছাকাছি ঘাস খেলে লার্ভার ঝুঁকি বাড়ে।</p>`
+  },
+  sg_famacha: {
+    title: '👁️ FAMACHA পদ্ধতি — ছাগল ও ভেড়া',
+    body: `
+      <h4>কেন FAMACHA ছাগল/ভেড়ায় বিশেষ জরুরি?</h4>
+      <p>ছাগল ও ভেড়া Haemonchus-এ অত্যন্ত সংবেদনশীল। FAMACHA-ছাড়া দেরিতে ধরা পড়লে পশু মারা যেতে পারে।</p>
+      <h4>স্কোর ও পদক্ষেপ</h4>
+      <div class="info-row"><span class="info-label">স্কোর ১-২ (লাল)</span><span class="info-val">✅ ভালো — চিকিৎসা নেই</span></div>
+      <div class="info-row"><span class="info-label">স্কোর ৩ (গোলাপি)</span><span class="info-val">⚠️ মনিটর করুন, ১ সপ্তাহ পরে চেক করুন</span></div>
+      <div class="info-row"><span class="info-label">স্কোর ৪ (ফ্যাকাশে)</span><span class="info-val">🔴 Levamisole বা Nitroxynil SC তাৎক্ষণিক</span></div>
+      <div class="info-row"><span class="info-label">স্কোর ৫ (সাদা)</span><span class="info-val">🆘 জরুরি চিকিৎসা + আয়রন সাপ্লিমেন্ট</span></div>
+      <h4>কতদিন পরপর চেক করবেন?</h4>
+      <p>বর্ষায়: প্রতি ২ সপ্তাহে | অন্য সময়: মাসে একবার | বাচ্চা দেওয়ার পরে: সাপ্তাহিক (২ মাস পর্যন্ত)</p>
+      <h4>আয়রন ঘাটতি হলে</h4>
+      <p>স্কোর ৪-৫-এ Iron Dextran ইনজেকশন বা Iron supplement খাওয়ান — শুধু ডিওয়ার্মিং-এ রক্তশূন্যতা সারে না।</p>`
+  },
+  sg_prevention: {
+    title: '🛡️ ছাগল/ভেড়ার প্রতিরোধমূলক ব্যবস্থাপনা',
+    body: `
+      <h4>খামার ব্যবস্থাপনা</h4>
+      <ul>
+        <li>🏠 উঁচু মাচার উপর বা উন্নত ঘরে রাখুন — মাটির সাথে সংস্পর্শ কম</li>
+        <li>🧹 ঘর প্রতিদিন পরিষ্কার করুন — মল জমতে দেবেন না</li>
+        <li>💧 পরিষ্কার পানি নিশ্চিত করুন — জলাবদ্ধ পানি নয়</li>
+        <li>🌾 খাবার পাত্র উঁচুতে রাখুন — মল-দূষিত ঘাস এড়াতে</li>
+      </ul>
+      <h4>চারণভূমি ব্যবস্থাপনা</h4>
+      <ul>
+        <li>🔄 রোটেশনাল গ্রেজিং — একই মাঠে ৩-৪ সপ্তাহের বেশি না</li>
+        <li>🐌 Lymnaea শামুক নিধনে CuSO₄ স্প্রে</li>
+        <li>🚫 বন্যার পানি নামলে ৬ সপ্তাহ মাঠে না নামিয়ে</li>
+        <li>🌿 মাঠের ঘাস ছোট থাকলে চরানো ঠিক নয়</li>
+      </ul>
+      <h4>পুষ্টি ব্যবস্থাপনা</h4>
+      <p>ভালো পুষ্টিতে পশুর রোগ প্রতিরোধ ক্ষমতা বাড়ে — দুর্বল পশু কৃমিতে বেশি ক্ষতিগ্রস্ত হয়। কপার সাপ্লিমেন্ট ভেড়ায় (কিন্তু ছাগলে সাবধান — কপার টক্সিক হতে পারে)।</p>
+      <h4>নতুন পশু কোয়ারেন্টাইন</h4>
+      <p>নতুন ছাগল/ভেড়া কিনলে ৩ সপ্তাহ আলাদা রেখে Fenbendazole ৫ মিগ্রা/কেজি ৫ দিন দিন — তারপর FAMACHA চেক করে পালে ছাড়ুন।</p>`
+  },
+
+  // WARNINGS
+  w1: {
+    title: '⚖️ দেহওজন পরিমাপ বাধ্যতামূলক',
+    body: `
+      <h4>কেন এত গুরুত্বপূর্ণ?</h4>
+      <p>অনুমানে কম মাত্রা দিলে পরজীবী মরে না — শুধু দুর্বল হয়। পরে এই পরজীবী থেকে প্রতিরোধী বংশধর তৈরি হয়।</p>
+      <h4>আন্ডারডোজিং-এর ফলাফল</h4>
+      <ul>
+        <li>❌ পরজীবী মরে না, সাব-লিথাল ডোজে রেজিস্ট্যান্ট হয়</li>
+        <li>❌ পুরো পরিবেশে রেজিস্ট্যান্ট পরজীবী ছড়ায়</li>
+        <li>❌ পরবর্তীতে কোনো ওষুধ কাজ করে না</li>
+      </ul>
+      <h4>ওজন পরিমাপের পদ্ধতি</h4>
+      <p>✅ ডিজিটাল পশু স্কেল ব্যবহার করুন। না থাকলে Body Weight Estimation Tape (Weigh Band) ব্যবহার করুন — ১৫০-২০০ টাকায় পাওয়া যায়।</p>`
+  },
+  w2: {
+    title: '🔬 FEC পরীক্ষার গুরুত্ব',
+    body: `
+      <h4>FEC (Fecal Egg Count) কী?</h4>
+      <p>মলে কৃমির ডিমের সংখ্যা পরীক্ষা (EPG — Eggs Per Gram)। এটি দিয়ে বুঝা যায় পশুতে কৃমির বোঝা কতটা।</p>
+      <h4>কখন করবেন?</h4>
+      <ul>
+        <li>বর্ষার পরে (অক্টোবর-নভেম্বর)</li>
+        <li>চিকিৎসার আগে ও ১৪ দিন পরে (FECRT)</li>
+        <li>বছরে কমপক্ষে ১ বার</li>
+      </ul>
+      <h4>কোথায় পাঠাবেন?</h4>
+      <p>BLRI (Savar, Dhaka) বা DLS (Department of Livestock Services) অনুমোদিত ভেটেরিনারি ল্যাবরেটরি।</p>
+      <h4>ফলাফল ব্যাখ্যা</h4>
+      <div class="info-row"><span class="info-label">< 200 EPG</span><span class="info-val">✅ কম — চিকিৎসা নাও হতে পারে</span></div>
+      <div class="info-row"><span class="info-label">200-500 EPG</span><span class="info-val">⚠️ মাঝারি — চিকিৎসা বিবেচনা করুন</span></div>
+      <div class="info-row"><span class="info-label">> 500 EPG</span><span class="info-val">🔴 উচ্চ — তাৎক্ষণিক চিকিৎসা দরকার</span></div>`
+  },
+  w3: {
+    title: '⏰ Withdrawal Period কঠোরভাবে মানুন',
+    body: `
+      <h4>Withdrawal Period কী?</h4>
+      <p>ওষুধ দেওয়ার পরে নির্দিষ্ট দিন পর্যন্ত দুধ ও মাংস বিক্রি বা খাওয়া নিষেধ — এ সময়ে ওষুধের অবশিষ্টাংশ টিস্যুতে থাকে।</p>
+      <h4>মূল ওষুধের Withdrawal Period</h4>
+      <div class="info-row"><span class="info-label">Fenbendazole</span><span class="info-val">দুধ: ০ দিন | মাংস: ৮ দিন</span></div>
+      <div class="info-row"><span class="info-label">Albendazole</span><span class="info-val">দুধ: ৬০ ঘণ্টা | মাংস: ২৭ দিন</span></div>
+      <div class="info-row"><span class="info-label">Triclabendazole</span><span class="info-val">দুধ: ২৮ দিন | মাংস: ৫৬ দিন</span></div>
+      <div class="info-row"><span class="info-label">Triclabendazole+Levamisole</span><span class="info-val">দুধ: ৩০ দিন | মাংস: ৫৬ দিন</span></div>
+      <div class="info-row"><span class="info-label">Ivermectin</span><span class="info-val">দুধ: ২৮ দিন | মাংস: ৪৯ দিন</span></div>
+      <div class="info-row"><span class="info-label">Nitroxynil SC</span><span class="info-val">দুধ: ৩০ দিন | মাংস: ৬০ দিন</span></div>
+      <h4>না মানলে কী হয়?</h4>
+      <p>⚠️ ভোক্তার স্বাস্থ্যঝুঁকি, বিষক্রিয়া, এবং আইনি জটিলতার সম্মুখীন হতে পারেন।</p>`
+  },
+  w4: {
+    title: '⚠️ Levamisole বিষক্রিয়া সতর্কতা',
+    body: `
+      <h4>কখন বিষক্রিয়া হয়?</h4>
+      <p>ওভারডোজে বা দুর্বল পশুতে Levamisole-এর Cholinergic বিষক্রিয়া হতে পারে।</p>
+      <h4>বিষক্রিয়ার লক্ষণ</h4>
+      <ul>
+        <li>🫀 অতিরিক্ত লালা ঝরা</li>
+        <li>🫀 পেশী কাঁপুনি</li>
+        <li>🫀 ঘাম</li>
+        <li>🫀 শ্বাসকষ্ট</li>
+        <li>🫀 মাথা ঘোরা বা পড়ে যাওয়া</li>
+      </ul>
+      <h4>চিকিৎসা</h4>
+      <p>✅ <strong>Atropine Sulfate</strong> হলো Levamisole বিষক্রিয়ার Antidote।<br>ডোজ: ০.০৪-০.১ মিগ্রা/কেজি SC বা IV।<br>ভেটেরিনারি চিকিৎসক ডাকুন।</p>
+      <h4>প্রতিরোধ</h4>
+      <p>অবশ্যই সঠিক ওজন মেপে মাত্রা নির্ধারণ করুন। দুর্বল ও রোগাক্রান্ত পশুতে আরো সতর্ক থাকুন।</p>`
+  },
+  w5: {
+    title: '⛔ Albendazole গর্ভে নিষেধ',
+    body: `
+      <h4>কেন নিষিদ্ধ?</h4>
+      <p>Albendazole টেরাটোজেনিক (Teratogenic) — গর্ভের শিশুতে জন্মগত ত্রুটি সৃষ্টি করতে পারে।</p>
+      <h4>নিষিদ্ধ সময়</h4>
+      <div class="info-row"><span class="info-label">গর্ভের প্রথম ৪৫ দিন</span><span class="info-val">⛔ সম্পূর্ণ নিষিদ্ধ</span></div>
+      <div class="info-row"><span class="info-label">গর্ভের শেষ ৩০ দিন</span><span class="info-val">⚠️ এড়িয়ে চলুন</span></div>
+      <div class="info-row"><span class="info-label">গর্ভের মাঝামাঝি সময়</span><span class="info-val">⚠️ অত্যন্ত সতর্কতার সাথে</span></div>
+      <h4>বিকল্প ওষুধ গর্ভে</h4>
+      <p>✅ Fenbendazole — গর্ভাবস্থার যেকোনো পর্যায়ে নিরাপদ<br>✅ Oxyclozanide — নিরাপদ<br>✅ Niclosamide — নিরাপদ<br>✅ Triclabendazole — নিরাপদ</p>`
+  },
+  w6: {
+    title: '🐌 শামুক নিয়ন্ত্রণ — Fasciola প্রতিরোধ',
+    body: `
+      <h4>কেন শামুক নিয়ন্ত্রণ জরুরি?</h4>
+      <p>Lymnaea luteola শামুক Fasciola gigantica-র মধ্যবর্তী পোষক। শামুক ছাড়া Fasciola জীবন চক্র সম্পন্ন করতে পারে না।</p>
+      <h4>শামুক নিধনের পদ্ধতি</h4>
+      <ul>
+        <li>🧪 তামার সালফেট (CuSO₄) দ্রবণ (25 ppm) — জলাবদ্ধ স্থানে স্প্রে</li>
+        <li>💊 Molluscicide (Niclosamide-ভিত্তিক) — বিশেষজ্ঞের পরামর্শে</li>
+        <li>💧 পানি নিষ্কাশন — জলাবদ্ধতা কমানো</li>
+        <li>🦆 হাঁস পালন — শামুক খায়</li>
+      </ul>
+      <h4>প্রভাব</h4>
+      <p>শামুক নিয়ন্ত্রণে Fasciola সংক্রমণ ৬০-৭০% কমে! এটি ওষুধের চেয়েও বেশি কার্যকর প্রতিরোধ পদ্ধতি।</p>
+      <h4>কখন প্রয়োগ করবেন?</h4>
+      <p>বর্ষার আগে (মে) ও বর্ষার পরে (অক্টোবর) — দুবার CuSO₄ স্প্রে করুন।</p>`
+  },
+  w7: {
+    title: '🚧 নতুন পশু কোয়ারেন্টাইন',
+    body: `
+      <h4>কোয়ারেন্টাইন না করলে কী হয়?</h4>
+      <p>একটি নতুন পশু থেকে আপনার সুস্থ পালে প্রতিরোধী (Resistant) পরজীবী ছড়িয়ে পড়তে পারে।</p>
+      <h4>সম্পূর্ণ কোয়ারেন্টাইন প্রক্রিয়া</h4>
+      <div class="info-row"><span class="info-label">ধাপ ১</span><span class="info-val">নতুন পশু আনার পরে আলাদা ঘরে রাখুন</span></div>
+      <div class="info-row"><span class="info-label">ধাপ ২</span><span class="info-val">৪৮ ঘণ্টার মধ্যে FEC পরীক্ষা করুন</span></div>
+      <div class="info-row"><span class="info-label">ধাপ ৩</span><span class="info-val">Triclabendazole+Levamisole (Endex) দিন</span></div>
+      <div class="info-row"><span class="info-label">ধাপ ৪</span><span class="info-val">১৪ দিন পরে FECRT করুন</span></div>
+      <div class="info-row"><span class="info-label">ধাপ ৫</span><span class="info-val">FECRT নেগেটিভ হলে পালে যোগ করুন</span></div>
+      <h4>মোট কোয়ারেন্টাইন সময়</h4>
+      <p>২-৩ সপ্তাহ। কোনো অবস্থাতেই কম নয়।</p>`
+  }
+};
+
+function openModal(key) {
+  const data = modalData[key];
+  if (!data) return;
+  document.getElementById('modalTitle').textContent = data.title;
+  document.getElementById('modalBody').innerHTML = data.body;
+  document.getElementById('modalOverlay').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeModal() {
+  document.getElementById('modalOverlay').classList.remove('open');
+  document.body.style.overflow = '';
+}
+function closeModalOutside(e) {
+  if (e.target === document.getElementById('modalOverlay')) closeModal();
+}
+</script>
+
+</body>
+</html>
